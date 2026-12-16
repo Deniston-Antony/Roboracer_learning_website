@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript: no build step and no external scripts. Online it
 
 ```bash
 cd Roboracer_learning_website
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1   # keep this terminal open while you browse
 ```
 
 Then open http://localhost:8000 in a browser; stop the server with Ctrl-C.
