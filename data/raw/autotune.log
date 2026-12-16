@@ -1,0 +1,10 @@
+[INFO] [1797427310.258036174] [autotune]: Waiting for the sim (/global_waypoints, /car_state/frenet/odom, /pure_pursuit) ...
+[INFO] [1797427324.498908672] [autotune]: trial 0: {'speed_scale': 0.433, 'l1_m': 0.375, 'l1_q': 1.099, 'v_max': 10.0} -> laps [], crashed True, J 104.38
+[INFO] [1797427344.264028321] [autotune]: trial 1: {'speed_scale': 0.776, 'l1_m': 0.184, 'l1_q': 0.698, 'v_max': 10.0} -> laps [10.01, 9.75], crashed False, J 10.01
+[INFO] [1797427378.788899841] [autotune]: trial 2: {'speed_scale': 0.435, 'l1_m': 0.174, 'l1_q': 0.632, 'v_max': 10.0} -> laps [17.4, 17.13], crashed False, J 17.40
+[INFO] [1797427398.563983584] [autotune]: trial 3: {'speed_scale': 0.773, 'l1_m': 0.18, 'l1_q': 0.701, 'v_max': 10.0} -> laps [10.02, 9.75], crashed False, J 10.02
+[INFO] [1797427417.613891336] [autotune]: trial 4: {'speed_scale': 0.797, 'l1_m': 0.112, 'l1_q': 0.989, 'v_max': 10.0} -> laps [9.65, 9.4], crashed False, J 9.65
+[INFO] [1797427437.513896835] [autotune]: trial 5: {'speed_scale': 0.738, 'l1_m': 0.357, 'l1_q': 0.713, 'v_max': 10.0} -> laps [10.1, 9.8], crashed False, J 10.10
+[INFO] [1797427445.888910671] [autotune]: trial 6: {'speed_scale': 0.668, 'l1_m': 0.397, 'l1_q': 1.173, 'v_max': 10.0} -> laps [], crashed True, J 104.74
+[INFO] [1797427477.864025930] [autotune]: trial 7: {'speed_scale': 0.471, 'l1_m': 0.178, 'l1_q': 0.65, 'v_max': 10.0} -> laps [16.15, 15.83], crashed False, J 16.15
+[INFO] [1797427477.864439714] [autotune]: best: J 9.65 with {'speed_scale': 0.7966878634469454, 'l1_m': 0.11151440281715536, 'l1_q': 0.9894529146160476, 'v_max': 10.0}  (all trials in /tmp/rc_site/out/autotune.csv)

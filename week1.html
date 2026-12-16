@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 real-car build</title>
+<meta name="claude:search" content="Technical explainer for a race car team's first-week tooling: a team launch file, a sensor and teleop check, a steering-angle measurement from a slow circle, a low-speed pure pursuit controller and an autotuner skeleton, each with diagrams, formulas, simulator videos, charts of lap data and tables. Dark title band, orange accents, light and dark themes. Also a lab notebook, build log or ROS 2 package walkthrough.">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#ec7a34"/><path d="M5 19c4-9 10-12 15-11" stroke="#111827" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="20" cy="8" r="2.6" fill="#111827"/></svg>LamaRRacing</a>
+<nav aria-label="Pages"><a href="index.html">Overview</a><a href="plan.html">Plan review</a><a href="tasks.html">Deniston's tasks</a><a href="week1.html" aria-current="page">Week 1 build</a><a href="run.html">Run it</a></nav>
+<button id="theme" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span>Dark theme</span></button>
+</div></header>
+
+<main>
+<section class="band hero">
+<div class="wrap split">
+<div>
+<p class="kick">Week 1 · 14–20 Dec 2026 · Deniston</p>
+<h1>Everything needed to drive the real car, tried in the sim first</h1>
+<p class="lead">Five pieces in one ROS 2 package, <code>real_car</code>: a team launch file, a sensor and teleop check, a steering measurement, a slow pure pursuit and an autotuner skeleton. Each was run in the simulator on the avz2 map. Next step: the same commands on the real car.</p>
+<div class="figs">
+<div><b>5 tools</b><span>one package, about 300 lines of Python</span></div>
+<div><b id="f-safe">–</b><span>flying lap with the real-car settings</span></div>
+<div><b id="f-fast">–</b><span>flying lap with the autotuner's best trial</span></div>
+</div>
+</div>
+<figure class="media">
+<video src="media/pp_lap.mp4" poster="media/pp_lap.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Simulator video of the pure pursuit controller driving two laps of avz2 with its lookahead circle and target point drawn"></video>
+<figcaption>Pure pursuit with the real-car settings, two laps of avz2, shown at 2x. The dashed circle is the lookahead distance; the orange dot is the raceline point the car steers toward.</figcaption>
+</figure>
+</div>
+</section>
+
+<nav class="band" aria-label="Sections" style="padding-block:4px;border-bottom:1px solid var(--line)"><div class="wrap scroll" style="display:flex;gap:24px;white-space:nowrap">
+<a href="#launch" style="padding:12px 0">Team launch</a><a href="#check" style="padding:12px 0">Car check</a><a href="#steering" style="padding:12px 0">Steering</a><a href="#pp" style="padding:12px 0">Pure pursuit</a><a href="#tune" style="padding:12px 0">Autotuner</a><a href="#found" style="padding:12px 0">Found in the stack</a>
+</div></nav>
+
+<section id="launch" class="band">
+<div class="wrap">
+<h2>One launch file starts the car, or the sim, with our controller</h2>
+<p class="intro"><code>launch/team_launch.xml</code> includes the lab's launch files and adds our node. It replaces the stack's own controller node, because two controllers would both publish on <code>/drive</code>. Later the MPC takes the pure pursuit's place.</p>
+<div class="grid2">
+<div>
+<div class="tw"><table class="stack">
+<thead><tr><th>Part</th><th>Real car</th><th>Sim (<code>sim:=true</code>)</th></tr></thead>
+<tbody>
+<tr><td>Base system</td><td>VESC, LiDAR, IMU, joystick teleop, mux</td><td>f1tenth_gym, ground truth + noise</td></tr>
+<tr><td>Localization</td><td>EKF + Cartographer on the map's <code>.pbstream</code></td><td>part of the base system</td></tr>
+<tr><td>Raceline</td><td colspan="2"><code>plans/min_curve.csv</code> → <code>/global_waypoints</code></td></tr>
+<tr><td>State machine</td><td colspan="2">time trials: deadman, emergency stop, <code>/controller/cmd</code></td></tr>
+<tr><td>Controller</td><td colspan="2"><code>pure_pursuit</code> (off with <code>pp:=false</code> for teleop only)</td></tr>
+</tbody></table></div>
+<div class="tw"><table class="stack">
+<thead><tr><th>Argument</th><th>Default</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><code>sim</code></td><td>$LAB_SIM_MODE, else false</td><td>simulator or car</td></tr>
+<tr><td><code>map_name</code></td><td>$LAB_CURRENT_MAP, else avz2</td><td>avz2 has a <code>.pbstream</code>, so it works on the car</td></tr>
+<tr><td><code>racecar_version</code></td><td>$LAB_CAR_VERSION, else vettel</td><td>which car's config folder</td></tr>
+<tr><td><code>raceline</code></td><td>min_curve</td><td>raceline CSV in the map's plans</td></tr>
+<tr><td><code>pp</code></td><td>true</td><td>false: teleop and checks only</td></tr>
+</tbody></table></div>
+</div>
+<figure style="margin:0">
+<svg class="diag" viewBox="0 0 540 330" role="img" aria-label="Command path: the joystick with LB held publishes on /teleop with priority 100; the state machine enables the pure pursuit only while RB is held, which publishes on /drive with priority 10; the mux picks the higher priority, then the throttle interpolator limits acceleration to 2.5 metres per second squared and steering speed to 3.2 radians per second before the VESC.">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="10" y="20" width="160" height="56" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/><text x="90" y="44" text-anchor="middle" font-weight="600">Joystick, LB held</text><text x="90" y="64" text-anchor="middle" class="m">joy_teleop</text>
+<rect x="10" y="120" width="160" height="56" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/><text x="90" y="144" text-anchor="middle" font-weight="600">State machine</text><text x="90" y="164" text-anchor="middle" class="m">RB held → enabled</text>
+<rect x="10" y="220" width="160" height="56" rx="10" fill="var(--panel)" stroke="var(--acc)" stroke-width="2"/><text x="90" y="244" text-anchor="middle" font-weight="600">pure_pursuit</text><text x="90" y="264" text-anchor="middle" class="m">real_car</text>
+<path d="M90 176V216" class="ln" marker-end="url(#a2)"/><text x="98" y="200" class="m">/controller/cmd</text>
+<rect x="250" y="120" width="110" height="56" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/><text x="305" y="144" text-anchor="middle" font-weight="600">mux</text><text x="305" y="164" text-anchor="middle" class="m">higher wins</text>
+<path d="M170 48H220V136H246" class="ln" marker-end="url(#a2)"/><text x="178" y="40" class="m">/teleop · 100</text>
+<path d="M170 248H220V160H246" class="ln" marker-end="url(#a2)"/><text x="178" y="296" class="m">/drive · 10</text>
+<rect x="400" y="120" width="130" height="56" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/><text x="465" y="144" text-anchor="middle" font-weight="600">Ramp, VESC</text><text x="465" y="164" text-anchor="middle" class="m">2.5 m/s², 3.2 rad/s</text>
+<path d="M360 148H396" class="ln" marker-end="url(#a2)"/>
+</svg>
+<figcaption>How a command reaches the motor. Teleop always wins, so holding LB with the sticks centred stops the car at once. Releasing RB stops autonomous driving after the stack's 2 s deadman delay.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="check" class="band alt">
+<div class="wrap">
+<h2>Car check: every sensor and the teleop chain in one table</h2>
+<p class="intro"><code>ros2 run real_car car_check 10</code> listens for 10 s while you drive with LB, then prints the rate and the last value of each topic. OK means at or above the minimum rate.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Topic</th><th>Comes from</th><th class="num">Min rate</th><th>What to look for</th></tr></thead>
+<tbody>
+<tr><td><code>/scan</code></td><td>Hokuyo LiDAR</td><td class="num">30 Hz</td><td>about 40 Hz, 1081 beams, a sensible closest distance. MISSING: LiDAR not reachable on 192.168.0.10.</td></tr>
+<tr><td><code>/odom</code></td><td>VESC wheel odometry</td><td class="num">20 Hz</td><td>speed follows the left stick</td></tr>
+<tr><td><code>/sensors/imu/raw</code></td><td>VESC IMU</td><td class="num">20 Hz</td><td>yaw rate changes sign with the steering direction</td></tr>
+<tr><td><code>/joy</code></td><td>Logitech F710</td><td class="num">5 Hz</td><td>LB and RB flip to 1 when pressed</td></tr>
+<tr><td><code>/teleop</code></td><td>joy_teleop</td><td class="num">only with LB</td><td>speed up to 5 m/s, steering up to 0.34 rad</td></tr>
+<tr><td><code>/car_state/odom</code></td><td>EKF + Cartographer</td><td class="num">20 Hz</td><td>needs a 2D Pose Estimate in RViz first</td></tr>
+</tbody></table></div>
+<h3>Output in the sim, 16 Dec</h3>
+<p>The sim has no VESC, IMU or joystick, so only two lines can pass there. On the car all six should say OK.</p>
+<pre><code>Listening for 3 s ... hold LB and move both sticks
+OK       /scan               101.0 Hz   1080 beams, closest 0.69 m
+MISSING  /odom                 0.0 Hz
+MISSING  /sensors/imu/raw      0.0 Hz
+MISSING  /joy                  0.0 Hz
+HOLD LB  /teleop               0.0 Hz
+OK       /car_state/odom      40.0 Hz   x -8.58, y -1.97 (localized)</code></pre>
+</div>
+</section>
+
+<section id="steering" class="band">
+<div class="wrap">
+<h2>The real steering angle comes from how fast the car turns</h2>
+<div class="grid2">
+<div>
+<p>A car that drives a circle turns at a yaw rate that depends only on its speed, its wheelbase and its steering angle. Measure the yaw rate and the speed, and you know the angle the wheels really have:</p>
+<p class="formula">ω = v · tan δ / L &nbsp;⇒&nbsp; δ = atan(L · ω / v)</p>
+<ul class="pl">
+<li><b>ω</b> from the IMU gyro (<code>/sensors/imu/raw</code>, rad/s). The VESC's <code>/odom</code> also reports a yaw rate, but it is computed from the servo command (<code>use_servo_cmd_to_calc_angular_velocity</code>), so it would only repeat what we asked for.</li>
+<li><b>v</b> from the VESC wheel speed (<code>/odom</code>).</li>
+<li><b>L</b>, the wheelbase, with a tape: front axle centre to rear axle centre. The stack says 0.33 m, the sim 0.307 m.</li>
+</ul>
+<p>The joystick can only command 0.34 rad, which may be short of full lock. So <code>measure</code> sends its own command on <code>/teleop</code> while you hold RB, and brakes to zero for 1 s when you let go. Only the steady part counts: samples above 80 % of the target speed. It prints the median.</p>
+</div>
+<figure style="margin:0">
+<svg class="diag" viewBox="0 0 520 330" role="img" aria-label="Kinematic bicycle model: rear axle and front axle a wheelbase L apart, the front wheel turned by delta, and the turning centre where the two axle lines meet, at radius R from the rear axle, with R equal to L divided by tan delta.">
+<path d="M110 290V40" class="thin"/><path d="M330 290L110 40" class="thin"/>
+<circle cx="110" cy="40" r="5" fill="currentColor"/><text x="122" y="44">turning centre</text>
+<!-- R = 250, L = 220, so delta = atan(220/250) = 41.3 deg; the rear axle leaves its circle horizontally -->
+<path d="M110 290A250 250 0 0 0 300 200" class="trk"/><text x="300" y="186" class="m">path of the rear axle</text>
+<rect x="110" y="285" width="220" height="10" rx="3" fill="var(--tint)" stroke="var(--line)"/>
+<rect x="86" y="279" width="48" height="22" rx="6" fill="currentColor" opacity=".8"/>
+<g transform="rotate(-41.3 330 290)"><rect x="306" y="279" width="48" height="22" rx="6" class="car"/></g>
+<path d="M110 312H330" class="ln"/><path d="M110 306V318M330 306V318" class="ln"/><text x="220" y="326" text-anchor="middle">L, wheelbase</text>
+<path d="M330 250A40 40 0 0 0 303.6 260" class="ln"/><path d="M330 290V230" class="thin"/><text x="308" y="234" text-anchor="middle">δ</text>
+<text x="80" y="170" text-anchor="end">R</text><text x="80" y="188" text-anchor="end" class="m">= L / tan δ</text>
+</svg>
+<figcaption>Kinematic bicycle model. The lines through both axles meet at the turning centre; the rear axle drives a circle of radius R = L / tan δ, and ω = v / R.</figcaption>
+</figure>
+</div>
+
+<div class="chart"><h3>Measured against commanded steering, simulator sweep</h3><p class="sub">Eleven circles at 0.6 m/s, L = 0.307 m. The sim clips steering at ±0.419 rad, so the line should bend flat there.</p><div id="c-sweep"></div></div>
+<figure class="plain">
+<img src="media/steering_sweep.png" alt="The eleven sweep arcs drawn on the avz2 map: tighter circles for larger commands, left turns in blue, right turns in red, the straight run in grey" width="1280" height="720" loading="lazy">
+<figcaption>The same sweep on the map: one arc per command, all from the same pose at the widest part of avz2.</figcaption>
+</figure>
+<h3>Reading the results on the car</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>You see</th><th>It means</th><th>Then</th></tr></thead>
+<tbody>
+<tr><td>steer 0.0 but real is not about 0</td><td>steering offset is wrong</td><td>note it; the servo offset in <code>vesc.yaml</code> needs a calibration</td></tr>
+<tr><td>real ≠ cmd at small angles</td><td>servo gain is wrong</td><td>note the ratio; same calibration</td></tr>
+<tr><td>real stops growing as cmd grows</td><td>that is the steering limit</td><td>put it in <code>config/pp.yaml</code> as <code>max_steer</code> and give it to the MPC</td></tr>
+<tr><td>left and right differ</td><td>offset again</td><td>as the first row</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section id="pp" class="band alt">
+<div class="wrap">
+<h2>Pure pursuit: steer along the arc that reaches a point L1 ahead</h2>
+<div class="grid2">
+<div>
+<p>Pure pursuit picks the first raceline point at least a distance L1 from the car and steers along the circle arc that passes through it. α is the angle between the car's heading and that point; L is the wheelbase.</p>
+<p class="formula">δ = atan(2 L sin α / L1), &nbsp; L1 = l1_m · v + l1_q</p>
+<p>The lookahead grows with speed, so the car looks further ahead when it is fast. Speed is the raceline's speed times <code>speed_scale</code>, capped at <code>v_max</code>. The node drives only while the state machine says <code>enabled</code> and has said so in the last 0.5 s, so RB and the emergency stop keep working, and a crashed state machine stops the car.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Parameter</th><th class="num">Car</th><th class="num">Best trial</th><th>Meaning</th></tr></thead>
+<tbody id="t-params"></tbody></table></div>
+</div>
+<figure style="margin:0">
+<svg class="diag" viewBox="0 0 420 300" role="img" aria-label="Pure pursuit geometry: the car, a lookahead circle of radius L1 around its rear axle, the target point where the circle meets the raceline, the angle alpha between the heading and the target, and the arc the car drives to reach it.">
+<path d="M20 268Q160 250 241.6 158.1T380 40" class="trk"/><text x="300" y="44" class="m">raceline</text>
+<circle cx="110" cy="230" r="150" class="thin"/><text x="34" y="150" class="m">lookahead circle</text>
+<path d="M110 230A156.4 156.4 0 0 0 241.6 158.1" fill="none" stroke="var(--acc)" stroke-width="2.5"/>
+<path d="M110 230L241.6 158.1" class="ln"/><text x="168" y="184" text-anchor="end">L1</text>
+<path d="M110 230H200" class="ln" stroke-dasharray="4 4"/><text x="206" y="234" class="m">heading</text>
+<path d="M190 230A80 80 0 0 0 180.2 191.7" class="ln"/><text x="196" y="220">α</text>
+<rect x="90" y="219" width="58" height="22" rx="6" class="car"/><circle cx="110" cy="230" r="3.5" fill="var(--panel)"/>
+<circle cx="241.6" cy="158.1" r="7" class="dot"/><text x="254" y="168">target</text>
+<text x="20" y="294" class="m">orange: the arc it steers</text>
+</svg>
+<figcaption>Pure pursuit geometry, drawn in the car's frame. The steering command is the angle that drives the orange arc.</figcaption>
+</figure>
+</div>
+
+<div class="grid2" style="margin-top:20px;align-items:start">
+<div class="chart"><h3 id="track-h">The test track: avz2, raceline speed</h3><p class="sub" id="track-sub">The min_curve raceline the sim loaded. Hover for the speed at any point.</p><div id="c-track"></div><div class="scale"><span id="track-lo"></span><i></i><span id="track-hi"></span></div></div>
+<div class="chart"><h3>Lateral offset from the raceline, one flying lap</h3><p class="sub">d in cm, positive to the left, as the controller sees it (with the sim's position noise).</p><div id="c-offset"></div></div>
+</div>
+<div class="chart"><h3>Speed along the lap</h3><p class="sub" id="speed-sub">Speed of the real-car settings and of the best autotuner trial along one flying lap, with the raceline's target speed.</p><div id="c-speed"></div></div>
+</div>
+</section>
+
+<section id="tune" class="band">
+<div class="wrap">
+<h2>The autotuner skeleton runs trials on its own</h2>
+<div class="grid2">
+<div>
+<ol class="steps">
+<li><h3>Set the parameters</h3><p>Through the tuned node's own <code>set_parameters</code> service, so any controller with ROS parameters can be tuned. The search space is a YAML: <code>[low, high]</code> is tuned, a single value is fixed.</p></li>
+<li><h3>Reset the car</h3><p>Publish the first raceline point on <code>/initialpose</code>; the sim teleports the car there at rest.</p></li>
+<li><h3>Time the laps</h3><p>From <code>/car_state/frenet/odom</code>: a lap ends when s jumps from the track length (<span id="len-step">about 24 m</span>) back to 0 after passing the middle of the track. Lap 1 is timed from the reset, so it includes the standing start; lap 2 is a flying lap.</p></li>
+<li><h3>Score the trial</h3><p class="formula">J = mean lap time + λ · std of lap times</p><p>A crash scores 60 + 60 · (1 − progress). Crash means off the track edges, stuck for 3 s (a sim wall), or no lap within 60 s.</p></li>
+</ol>
+</div>
+<figure class="plain" style="margin:0">
+<video src="media/autotune_trials.mp4" poster="media/autotune_trials.jpg" muted loop playsinline controls preload="metadata" aria-label="Video of the eight autotuner trials, each path drawn in turn, crashes marked with a red cross"></video>
+<figcaption>All eight trials of the 16 Dec run at 4x. Crashed trials end in a red cross where the car left the track or hit the wall.</figcaption>
+</figure>
+</div>
+<div class="chart"><h3 id="tune-title">Score per trial</h3><p class="sub">Lower is better. Crashed trials score above 100 and are cut off at the top of the axis.</p><div id="c-tune"></div></div>
+<p class="note" id="tune-note"></p>
+<p>The skeleton picks parameters at random. Next it gets Optuna (Bayesian optimisation), a SQLite store so runs can resume, the car's 2.5 m/s² speed ramp in the sim, and a 10-lap re-run of the best five. See <a href="tasks.html">tasks A2–A8</a>.</p>
+</div>
+</section>
+
+<section id="found" class="band alt">
+<div class="wrap">
+<h2>Found in the stack while building, and what we did</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Finding</th><th>Effect</th><th>What we did</th></tr></thead>
+<tbody>
+<tr><td>Lap analyser reads <code>last_lap_data[6][-1]</code> instead of <code>[-1][6]</code></td><td><code>/lap_analyser/last_lap</code> and <code>best_lap</code> report a wrong lap time</td><td>the autotuner times laps itself from Frenet s</td></tr>
+<tr><td>The container's bashrc sets <code>ROS_DOMAIN_ID=5</code> (Vettel) even in sim mode</td><td>a laptop sim could talk to the real car</td><td><code>rc.sh</code> runs sims on domain 42; never use 5 or 6 for a sim</td></tr>
+<tr><td>avz2 in the sim has walls that stop the car while d is still inside the raceline's track edges</td><td>a crash only showed up at the 60 s timeout</td><td>a no-progress check: less than 0.5 m in 3 s is a crash</td></tr>
+<tr><td>The VESC's <code>/odom</code> yaw rate comes from the servo command</td><td>it can't measure the real steering</td><td><code>measure</code> uses the IMU gyro</td></tr>
+<tr><td>Joystick steering is scaled to 0.34 rad</td><td>LB driving never reaches full lock</td><td><code>measure</code> commands <code>/teleop</code> itself while RB is held</td></tr>
+<tr><td>Releasing RB stops autonomous driving only after 2 s (<code>dms_delay</code>)</td><td>the car keeps going for up to 2 s</td><td>hold LB with the sticks centred to stop at once</td></tr>
+<tr><td>The stack's sim launch reads <code>LAB_ROOT</code> for the RViz config</td><td>it crashes in a shell without the container's bashrc</td><td>scripts use <code>bash -ic</code> or set <code>LAB_ROOT</code></td></tr>
+<tr><td>A non-interactive bash script ignores Ctrl-C (SIGINT) for its background jobs</td><td><code>kill -INT</code> on a background <code>ros2 launch</code> does nothing</td><td><code>set -m</code> in scripts that start launches</td></tr>
+<tr><td>The container's installed avz2 raceline (14 Nov) is older than the one in <code>src/</code> (17 Nov): <code>core</code> was not rebuilt</td><td>the sim drives a 23.9 m line at up to 5.5 m/s; tools that read <code>src/</code> expect 23.6 m and 8.2 m/s</td><td>the site uses the installed copy; rebuild <code>core</code> when the team wants the new line</td></tr>
+<tr><td><code>ros2 topic pub -t 3</code> can send before every subscriber is found</td><td>a reset on <code>/initialpose</code> is sometimes lost</td><td>publish with <code>-w</code> (wait for the subscribers)</td></tr>
+</tbody></table></div>
+<div class="next"><a href="run.html">Run it yourself</a><a class="ghost" href="tasks.html">What comes next</a></div>
+</div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>LamaRRacing · Uni Bonn Racing Lab, winter term 2026/27. Sim runs recorded 16 Dec 2026 on avz2 with <code>tools/record_sim.sh</code>; charts and videos generated by <code>tools/make_media.py</code> from <code>data/raw/</code>.</p>
+</div></footer>
+<script src="data/site-data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  const S = window.SITE, C = window.Charts;
+  const lapOf = r => Math.min(...r.laps);
+  document.getElementById('f-safe').textContent = lapOf(S.pp.safe).toFixed(1) + ' s';
+  document.getElementById('f-fast').textContent = lapOf(S.pp.fast).toFixed(1) + ' s';
+
+  // parameter table
+  const P = [['speed_scale', 'fraction of the raceline speed'], ['v_max', 'speed cap, m/s'], ['l1_m', 'lookahead growth with speed, s'], ['l1_q', 'lookahead at standstill, m']];
+  const tb = document.getElementById('t-params');
+  for (const [k, what] of P) {
+    const tr = tb.insertRow();
+    [k, S.pp.safe.params[k], S.pp.fast.params[k], what].forEach((v, i) => { const c = tr.insertCell(); c.textContent = typeof v === 'number' ? (+v.toFixed(3)).toString() : v; if (i === 1 || i === 2) c.className = 'num'; });
+  }
+  for (const c of tb.querySelectorAll('td')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i++; c.dataset.l = c.closest('table').rows[0].cells[i].textContent; }
+
+  const vlo = Math.min(...S.track.vx).toFixed(1), vhi = Math.max(...S.track.vx).toFixed(1), len = S.track.length.toFixed(1);
+  document.getElementById('track-h').textContent = `The test track: avz2, ${len} m, raceline speed`;
+  document.getElementById('track-sub').textContent = `The min_curve raceline the sim loaded, ${vlo} to ${vhi} m/s. Hover for the speed at any point.`;
+  document.getElementById('track-lo').textContent = vlo + ' m/s'; document.getElementById('track-hi').textContent = vhi + ' m/s';
+  document.getElementById('len-step').textContent = len + ' m';
+  C.trackMap(document.getElementById('c-track'), { aria: `Map of the avz2 track with the raceline coloured by its speed, from ${vlo} to ${vhi} metres per second, and the start line marked.`, maxH: 420 });
+
+  const sf = S.pp.safe.lap, ff = S.pp.fast.lap;
+  const ext = (a, step) => [Math.floor(Math.min(...a) / step) * step, Math.ceil(Math.max(...a) / step) * step];
+  const dr = ext([...sf.d, ...ff.d], 5);
+  C.lineChart(document.getElementById('c-offset'), {
+    x: [0, S.track.length], y: dr, xLabel: 's along the raceline (m)', yLabel: 'd (cm)', xName: 's', xFmt: v => v.toFixed(1) + ' m',
+    tipFmt: v => v.toFixed(1) + ' cm', height: 260, aria: 'Lateral offset along one lap for both settings',
+    series: [{ name: 'real-car settings', colour: 'var(--s1)', x: sf.s, y: sf.d }, { name: 'best trial', colour: 'var(--s2)', x: ff.s, y: ff.d }],
+    table: { head: ['s (m)', 'real-car d (cm)', 'best trial d (cm)'], rows: Array.from({ length: 24 }, (_, k) => [k, sf.d[sf.s.findIndex(s => s >= k)] ?? '', ff.d[ff.s.findIndex(s => s >= k)] ?? ''].map(v => typeof v === 'number' ? +v.toFixed(1) : v)) }
+  });
+  const vmax = Math.ceil(Math.max(...S.track.vx)), sp = S.pp.safe.params, fp = S.pp.fast.params;
+  document.getElementById('speed-sub').textContent = `The real-car settings stay flat at the ${sp.v_max} m/s cap; the best autotuner trial follows the raceline's profile at about ${fp.speed_scale.toFixed(2)} of its speed.`;
+  C.lineChart(document.getElementById('c-speed'), {
+    x: [0, S.track.length], y: [0, vmax], xLabel: 's along the raceline (m)', yLabel: 'speed (m/s)', xName: 's', xFmt: v => v.toFixed(1) + ' m',
+    tipFmt: v => v.toFixed(2) + ' m/s', height: 280, aria: 'Speed along one lap: raceline profile, real-car settings and best trial',
+    series: [{ name: 'raceline speed (target)', dash: true, x: S.track.s, y: S.track.vx },
+             { name: 'real-car settings', colour: 'var(--s1)', x: sf.s, y: sf.v }, { name: 'best trial', colour: 'var(--s2)', x: ff.s, y: ff.v }],
+    table: { head: ['s (m)', 'raceline (m/s)', 'real-car (m/s)', 'best trial (m/s)'], rows: Array.from({ length: 24 }, (_, k) => [k, S.track.vx[S.track.s.findIndex(s => s >= k)], sf.v[sf.s.findIndex(s => s >= k)], ff.v[ff.s.findIndex(s => s >= k)]].map(v => typeof v === 'number' ? +v.toFixed(2) : '')) }
+  });
+
+  const M = S.measure, lim = 0.4189;
+  C.scatterChart(document.getElementById('c-sweep'), {
+    x: [-0.55, 0.55], y: [-0.55, 0.55], xLabel: 'commanded steering (rad)', yLabel: 'measured (rad)', height: 320,
+    xTicksAt: [-0.5, -0.25, 0, 0.25, 0.5], aria: 'Measured against commanded steering angle in the simulator sweep',
+    colour: 'var(--s1)', legend: [['measured in the sim', 'var(--s1)', 'box'], ['ideal (measured = commanded) and the sim limit', '', 'dash']],
+    refs: [{ pts: [[-0.55, -0.55], [0.55, 0.55]], label: 'ideal', at: [0.3, 0.36] },
+           { pts: [[-0.55, lim], [0.55, lim]], label: 'sim limit 0.419', at: [-0.53, lim + 0.03] },
+           { pts: [[-0.55, -lim], [0.55, -lim]], label: '−0.419', at: [0.38, -lim - 0.05] }],
+    points: M.filter(m => !isNaN(m.real)).map(m => ({ x: m.cmd, y: m.real, text: `${m.real.toFixed(3)} rad measured\ncommanded ${m.cmd.toFixed(1)} rad, ${m.n} samples` })),
+    table: { head: ['commanded (rad)', 'measured (rad)', 'samples'], rows: M.map(m => [m.cmd.toFixed(1), isNaN(m.real) ? 'none' : m.real.toFixed(3), m.n]) }
+  });
+
+  const T = S.tune, ok = T.filter(t => !t.crashed), best = ok.reduce((a, b) => (a.J < b.J ? a : b));
+  document.getElementById('tune-title').textContent = `Score per trial: ${ok.length} of ${T.length} finished, best J ${best.J.toFixed(2)}`;
+  const top = Math.ceil(Math.max(...ok.map(t => t.J)) / 2) * 2 + 2;
+  C.columnChart(document.getElementById('c-tune'), {
+    y: [0, top], yLabel: 'J (s)', height: 280, aria: 'Score per autotuner trial',
+    legend: [['finished: J = mean lap + std', 'var(--s1)'], ['crashed', 'var(--crit)']],
+    bars: T.map(t => ({ label: 'T' + (t.trial + 1), value: Math.min(t.J, top), colour: t.crashed ? 'var(--crit)' : 'var(--s1)',
+      tag: t.crashed ? 'crash' : t.J.toFixed(2),
+      text: `${t.crashed ? 'crashed, J ' + t.J.toFixed(1) : 'J ' + t.J.toFixed(2)}\nspeed_scale ${t.speed_scale.toFixed(2)}, l1_m ${t.l1_m.toFixed(2)}, l1_q ${t.l1_q.toFixed(2)}${t.laps.length ? '\nlaps ' + t.laps.join(', ') + ' s' : ''}` })),
+    table: { head: ['trial', 'speed_scale', 'l1_m', 'l1_q', 'laps (s)', 'J'], rows: T.map(t => ['T' + (t.trial + 1), t.speed_scale.toFixed(2), t.l1_m.toFixed(2), t.l1_q.toFixed(2), t.laps.join(', ') || 'crash', t.J.toFixed(2)]) }
+  });
+  const crashed = T.filter(t => t.crashed), crashL = crashed.map(t => t.l1_m), okL = ok.map(t => t.l1_m);
+  const crashS = crashed.map(t => t.end_s), split = crashed.length && Math.min(...crashL) > Math.max(...okL);
+  const where = crashed.length && Math.max(...crashS) - Math.min(...crashS) < 1.5
+    ? ` ${crashed.length === 1 ? 'The crash is' : crashed.length === 2 ? 'Both crashes are' : `All ${crashed.length} crashes are`} at s ≈ ${(crashS.reduce((a, b) => a + b, 0) / crashS.length).toFixed(1)} m: a long lookahead cuts that corner into the wall.` : '';
+  const b = document.createElement('b'); b.textContent = 'What the trials show: ';
+  document.getElementById('tune-note').replaceChildren(b, (split
+    ? `every crashed trial had l1_m ≥ ${Math.min(...crashL).toFixed(2)}, every finished one l1_m ≤ ${Math.max(...okL).toFixed(2)}.`
+    : `${crashed.length} of ${T.length} trials crashed.`) + where +
+    ` The best trial (T${best.trial + 1}) drives its flying lap in ${best.laps[best.laps.length - 1].toFixed(2)} s, against ${lapOf(S.pp.safe).toFixed(1)} s for the real-car settings.`);
+}
+</script>
+</body>
+</html>

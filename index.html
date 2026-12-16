@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LamaRRacing project overview</title>
+<meta name="claude:search" content="Overview of a student team's autonomous 1:10 race car project for a university racing lab: what the car must do, the software pipeline from LiDAR to steering, who builds which part with hours, a nine-week timeline with milestones and the current status. Dark title band with a simulator video, orange accents, light and dark themes. Also a project site, team wiki or F1TENTH project page.">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#ec7a34"/><path d="M5 19c4-9 10-12 15-11" stroke="#111827" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="20" cy="8" r="2.6" fill="#111827"/></svg>LamaRRacing</a>
+<nav aria-label="Pages"><a href="index.html" aria-current="page">Overview</a><a href="plan.html">Plan review</a><a href="tasks.html">Deniston's tasks</a><a href="week1.html">Week 1 build</a><a href="run.html">Run it</a></nav>
+<button id="theme" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span>Dark theme</span></button>
+</div></header>
+
+<main>
+<section class="band hero">
+<div class="wrap split">
+<div>
+<p class="kick">Uni Bonn Racing Lab · Roboracer (F1TENTH) final project · Track B</p>
+<h1>A 1:10 race car that drives with MPC and tunes itself in the sim</h1>
+<p class="lead">Three of us are building the software for an autonomous race car. A kinematic MPC drives it, an autotuner finds its parameters in the simulator overnight, and an opponent tracker lets it follow or pass the other team's car. This site explains how the pieces fit, who builds what, and what already runs.</p>
+<div class="figs">
+<div><b>9 weeks</b><span>14 Dec to the evaluation, assumed Fri 12 Feb 2027</span></div>
+<div><b>≈ 590 h</b><span>for the team, about 150–245 h per person</span></div>
+<div><b>Week 1</b><span>real-car tooling built and tested in the sim</span></div>
+</div>
+</div>
+<figure class="media">
+<video src="media/ghost_race.mp4" poster="media/ghost_race.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Simulator video: two cars on the avz2 track, one with the slow real-car settings and one with the autotuned settings"></video>
+<figcaption>Simulator, avz2 track, recorded 16 Dec 2026. Blue: our pure pursuit with the real-car settings (max 1 m/s). Orange: the same controller with the autotuner's best parameters.</figcaption>
+</figure>
+</div>
+</section>
+
+<nav class="band" aria-label="Sections" style="padding-block:4px;border-bottom:1px solid var(--line)"><div class="wrap scroll" style="display:flex;gap:24px;white-space:nowrap">
+<a href="#pipeline" style="padding:12px 0">How the car works</a><a href="#team" style="padding:12px 0">Who builds what</a><a href="#timeline" style="padding:12px 0">Timeline</a><a href="#status" style="padding:12px 0">Status</a>
+</div></nav>
+
+<section id="pipeline" class="band">
+<div class="wrap">
+<h2>One chain from LiDAR scan to steering, plus an offline tuning loop</h2>
+<p class="intro">Each LiDAR scan becomes tracked obstacles. A planner and the state machine decide whether to follow the raceline, trail the opponent or pass it, and on which side. The MPC turns that into a speed and a steering angle. If the MPC fails, the Follow-the-Gap controller takes over. Off the car, the autotuner drives the whole stack in the simulator and writes the parameters it finds.</p>
+<div class="scroll">
+<figure style="margin:0">
+<svg class="pipe" viewBox="0 0 1400 612" role="img" aria-label="Pipeline: LiDAR scans go to perception, the opponent tracker, the avoidance planner, the state machine and the kinematic MPC, which sends speed and steering to the car. State estimation and the raceline publisher feed every node. FTG is the fallback inside the controller master. Offline, the map and raceline feed the autotuner, which writes tuned parameters into the controller; rosbags from the car feed the evaluation tools.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity=".75"/></marker></defs>
+<text x="10" y="150" class="lt">Online, on the car</text>
+<rect x="180" y="16" width="370" height="58" rx="10" class="st"/><text x="365" y="40" class="b">State estimation (stack)</text><text x="365" y="61">EKF + Cartographer → /car_state/*</text>
+<rect x="800" y="16" width="370" height="58" rx="10" class="st"/><text x="985" y="40" class="b">Raceline publisher (stack)</text><text x="985" y="61">raceline CSV → /global_waypoints</text>
+<path d="M365 74V112M985 74V112M255 112H1095" class="ln"/><text x="675" y="104" class="s">every node below reads both</text>
+<path d="M255 112V166" class="ln" marker-end="url(#ah)"/><path d="M465 112V166" class="ln" marker-end="url(#ah)"/><path d="M675 112V166" class="ln" marker-end="url(#ah)"/><path d="M885 112V166" class="ln" marker-end="url(#ah)"/><path d="M1095 112V156" class="ln" marker-end="url(#ah)"/>
+<rect x="996" y="152" width="198" height="314" rx="14" class="ct"/><text x="1095" y="456" class="s">controller slot (stack's controller master)</text>
+<rect x="10" y="170" width="120" height="104" rx="10" class="st"/><text x="70" y="206" class="b">2D LiDAR</text><text x="70" y="228">/scan</text><text x="70" y="248">40 Hz</text>
+<rect x="170" y="170" width="170" height="104" rx="10" class="tm"/><text x="255" y="198" class="b">Perception</text><text x="255" y="219">track filter, DBSCAN</text><text x="255" y="239" class="s">→ raw detections</text><text x="255" y="261" class="o">Shan</text>
+<rect x="380" y="170" width="170" height="104" rx="10" class="tm"/><text x="465" y="198" class="b">Opponent tracker</text><text x="465" y="219">KF on s, d, vs, vd</text><text x="465" y="239" class="s">→ /perception/obstacles</text><text x="465" y="261" class="o">Shan</text>
+<rect x="590" y="170" width="170" height="104" rx="10" class="tm"/><text x="675" y="198" class="b">Avoidance planner</text><text x="675" y="219">trail, pass left or right</text><text x="675" y="239" class="s">→ evasion path</text><text x="675" y="261" class="o">Riyaz</text>
+<rect x="800" y="170" width="170" height="104" rx="10" class="tm"/><text x="885" y="198" class="b">State machine</text><text x="885" y="219">track, trail, overtake</text><text x="885" y="239" class="s">→ /local_waypoints</text><text x="885" y="261" class="o">stack, the team extends it</text>
+<rect x="1010" y="170" width="170" height="104" rx="10" class="tm"/><text x="1095" y="198" class="b">Kinematic MPC</text><text x="1095" y="219">acados, 40 Hz, 1 s</text><text x="1095" y="239" class="s">→ /drive: speed, δ</text><text x="1095" y="261" class="o">Riyaz</text>
+<rect x="1220" y="170" width="170" height="104" rx="10" class="st"/><text x="1305" y="198" class="b">Car</text><text x="1305" y="219">mux → throttle ramp</text><text x="1305" y="239" class="s">2.5 m/s², 3.2 rad/s</text><text x="1305" y="261">VESC and servo</text>
+<path d="M130 222H168" class="ln" marker-end="url(#ah)"/><text x="150" y="214" class="s">/scan</text>
+<path d="M340 222H378" class="ln" marker-end="url(#ah)"/><text x="360" y="214" class="s">raw</text>
+<path d="M550 222H588" class="ln" marker-end="url(#ah)"/><text x="570" y="214" class="s">tracks</text>
+<path d="M760 222H798" class="ln" marker-end="url(#ah)"/><text x="780" y="214" class="s">path</text>
+<path d="M970 222H1008" class="ln" marker-end="url(#ah)"/><text x="990" y="214" class="s">wpts</text>
+<path d="M1180 222H1218" class="ln" marker-end="url(#ah)"/><text x="1200" y="214" class="s">drive</text>
+<path d="M465 274V306H1095" class="ln"/><path d="M885 306V278" class="ln" marker-end="url(#ah)"/><path d="M1095 306V278" class="ln" marker-end="url(#ah)"/><text x="675" y="326" class="s">tracked obstacles + 1 s prediction</text>
+<rect x="1010" y="346" width="170" height="84" rx="10" class="tm"/><text x="1095" y="374" class="b">FTG fallback</text><text x="1095" y="395">/scan only, ≤ 4 m/s</text><text x="1095" y="417" class="o">Shan</text>
+<path d="M1180 388H1270V278" class="ln" marker-end="url(#ah)"/><text x="1225" y="380" class="s">fallback</text>
+<path d="M1345 274V514" class="ln dash" marker-end="url(#ah)"/><text x="1350" y="400" class="s" style="text-anchor:start">rosbags</text>
+<text x="10" y="508" class="lt">Offline, on a laptop</text>
+<rect x="170" y="520" width="170" height="72" rx="10" class="st dash"/><text x="255" y="550" class="b">Map</text><text x="255" y="572">Cartographer SLAM</text>
+<rect x="380" y="520" width="170" height="72" rx="10" class="st dash"/><text x="465" y="550" class="b">Raceline</text><text x="465" y="572">planner GUI, real limits</text>
+<rect x="590" y="520" width="170" height="72" rx="10" class="tm dash"/><text x="675" y="544" class="b">Autotuner</text><text x="675" y="564">sim + Optuna</text><text x="675" y="584" class="o">Deniston</text>
+<path d="M340 556H378" class="ln" marker-end="url(#ah)"/><path d="M550 556H588" class="ln" marker-end="url(#ah)"/>
+<path d="M760 556H1095V470" class="ln dash" marker-end="url(#ah)"/><text x="928" y="548" class="s">tuned parameters</text>
+<rect x="1220" y="520" width="170" height="72" rx="10" class="tm dash"/><text x="1305" y="544" class="b">Eval and car tools</text><text x="1305" y="564">bags → lap stats, plots</text><text x="1305" y="584" class="o">Deniston</text>
+</svg>
+<figcaption>Orange outline: the team builds it, owner named. Grey: the lab's stack provides it. Dashed: offline. In week 1 the controller slot holds a simple pure pursuit (see <a href="week1.html">Week 1 build</a>); the MPC replaces it later.</figcaption>
+</figure>
+</div>
+
+<h3>The topics the parts agree on</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Topic</th><th>Message</th><th>From → to</th></tr></thead>
+<tbody>
+<tr><td><code>/scan</code></td><td>LaserScan, 40 Hz</td><td>LiDAR → perception, FTG</td></tr>
+<tr><td><code>/car_state/odom</code>, <code>/car_state/frenet/odom</code></td><td>Odometry; Frenet: x = s along the raceline, y = d to the left</td><td>state estimation → every node</td></tr>
+<tr><td><code>/global_waypoints</code></td><td>WpntArray: x, y, s, speed, curvature, track widths</td><td>raceline publisher → every node</td></tr>
+<tr><td><code>/perception/obstacles</code></td><td>ObstacleArray: s, d, vs, vd, is_static</td><td>tracker → planner, state machine, MPC</td></tr>
+<tr><td><code>/planner/avoidance/otwpnts</code></td><td>OTWpntArray: side to pass on, waypoints</td><td>planner → state machine</td></tr>
+<tr><td><code>/local_waypoints</code>, <code>/controller/cmd</code></td><td>WpntArray; ControllerCmd: enabled, fallback</td><td>state machine → controller</td></tr>
+<tr><td><code>/drive</code></td><td>AckermannDriveStamped: speed, steering angle</td><td>MPC or FTG → mux → VESC</td></tr>
+<tr><td><code>/teleop</code></td><td>AckermannDriveStamped from the joystick (LB held)</td><td>joystick → mux, wins over <code>/drive</code></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section id="team" class="band alt">
+<div class="wrap">
+<h2>Each of us owns one part of the chain</h2>
+<p class="intro">Hours are planning estimates from the 14 Dec review: own work plus 66–91 h each of shared work (integration, track sessions, the day-before drill, report and meetings).</p>
+<div class="grid3">
+<div class="card"><h3>Riyaz</h3><p class="who">MPC and the avoidance planner</p>
+<ul class="pl"><li>Kinematic MPC in Frenet coordinates, acados, 40 Hz, 1 s horizon</li><li>Obstacle bounds, trailing speed, fast hand-over to the fallback</li><li>Avoidance planner: trail, or pass left or right</li></ul></div>
+<div class="card"><h3>Shan</h3><p class="who">Perception, opponent tracking, FTG</p>
+<ul class="pl"><li>LiDAR perception re-tuned on real bags</li><li>Opponent tracker: Kalman filter on s, d, vs, vd with a 1 s prediction (the Track B extra module)</li><li>Follow-the-Gap fallback controller</li></ul></div>
+<div class="card"><h3>Deniston</h3><p class="who">Autotuner, evaluation and car tools</p>
+<ul class="pl"><li>Autotuner: Bayesian optimisation over any controller's parameters in the sim</li><li>Evaluation tools: recordings, lap metrics, tracker error</li><li>Real-car tooling: measurements, team launch, deploy, health monitor</li></ul>
+<p><a href="tasks.html">All 20 tasks →</a></p></div>
+</div>
+<div class="bars" role="img" aria-label="Hours per person, midpoint and range: Riyaz 244 hours (206 to 281), Shan 153 hours (126 to 181), Deniston 194 hours (161 to 226).">
+<div class="lbl"><b>Riyaz</b><span>MPC, planner</span></div>
+<div><p>244 h (206–281)</p><div class="bar"><i class="range" style="left:68.7%;width:25%"></i><u style="left:81.3%"></u></div></div>
+<div class="lbl"><b>Shan</b><span>perception, tracking, FTG</span></div>
+<div><p>153 h (126–181)</p><div class="bar"><i class="range" style="left:42%;width:18.3%"></i><u style="left:51%"></u></div></div>
+<div class="lbl"><b>Deniston</b><span>autotuner, tools</span></div>
+<div><p>194 h (161–226)</p><div class="bar"><i class="range" style="left:53.7%;width:21.7%"></i><u style="left:64.7%"></u></div></div>
+</div>
+<p style="font-size:14px;color:var(--mute)">Scale 0–300 h. Shaded: the range; tick: the midpoint.</p>
+<p class="note"><b>Open:</b> the review suggested moving the avoidance planner from Riyaz to Shan, which would give Riyaz about 196 h and Shan about 189 h. That is not decided. FTG stays with Shan.</p>
+</div>
+</section>
+
+<section id="timeline" class="band">
+<div class="wrap">
+<h2>Nine weeks, with the car on the track from week 1</h2>
+<div class="scroll">
+<div class="gantt" role="img" aria-label="Timeline from 14 December to 12 February. Team phases: baselines on the car in week 1, sim foundations in the holiday weeks 2 and 3, head-to-head in sim and the MPC on the car in weeks 4 and 5, speed ladder and obstacles on the car in weeks 6 and 7, rehearsal and code freeze in week 8, buffer and race in week 9. Milestones M1 to M4 at the ends of weeks 1, 3, 5 and 7.">
+<div class="hol" style="grid-area:2/3/6/5"></div>
+<div style="grid-area:1/1/2/2"></div>
+<div class="wk now" style="grid-area:1/2/2/3"><b>W1 · now</b>14–20 Dec</div>
+<div class="wk" style="grid-area:1/3/2/4"><b>W2</b>21–27 Dec</div>
+<div class="wk" style="grid-area:1/4/2/5"><b>W3</b>28 Dec–3 Jan</div>
+<div class="wk" style="grid-area:1/5/2/6"><b>W4</b>4–10 Jan</div>
+<div class="wk" style="grid-area:1/6/2/7"><b>W5</b>11–17 Jan</div>
+<div class="wk" style="grid-area:1/7/2/8"><b>W6</b>18–24 Jan</div>
+<div class="wk" style="grid-area:1/8/2/9"><b>W7</b>25–31 Jan</div>
+<div class="wk" style="grid-area:1/9/2/10"><b>W8</b>1–7 Feb</div>
+<div class="wk" style="grid-area:1/10/2/11"><b>W9</b>8–12 Feb</div>
+<div class="lb" style="grid-area:2/1/3/2">Team</div>
+<div class="ph" style="grid-area:2/2/3/3">Baselines on the car</div>
+<div class="ph" style="grid-area:2/3/3/5">Sim foundations (holidays)</div>
+<div class="ph" style="grid-area:2/5/3/7">Head-to-head in sim, MPC on the car</div>
+<div class="ph" style="grid-area:2/7/3/9">Speed ladder, obstacles on the car</div>
+<div class="ph" style="grid-area:2/9/3/10">Rehearsal, freeze</div>
+<div class="ph" style="grid-area:2/10/3/11">Buffer, race</div>
+<div class="lb" style="grid-area:3/1/4/2">Deniston</div>
+<div class="ph me" style="grid-area:3/2/4/3">Measure car, team launch, tuner skeleton</div>
+<div class="ph me" style="grid-area:3/3/4/5">Autotuner end to end on pure pursuit</div>
+<div class="ph me" style="grid-area:3/5/4/7">Sim like the car, MPC tuning, eval, tooling</div>
+<div class="ph me" style="grid-area:3/7/4/9">Parallel sims, tracker eval, health monitor</div>
+<div class="ph me" style="grid-area:3/9/4/10">Day-before pipeline, study figures</div>
+<div class="ph me" style="grid-area:3/10/4/11">Buffer</div>
+<div class="lb" style="grid-area:4/1/5/2;font-weight:400;font-size:13px;color:var(--mute)">car on track</div>
+<div style="grid-area:4/2/5/3;height:8px;border-radius:4px;background:var(--acc);align-self:center"></div>
+<div style="grid-area:4/5/5/11;height:8px;border-radius:4px;background:var(--acc);align-self:center"></div>
+<div class="lb" style="grid-area:5/1/6/2;font-weight:400;font-size:13px;color:var(--mute)">milestones</div>
+<div class="ms" style="grid-area:5/2/6/3">M1</div><div class="ms" style="grid-area:5/4/6/5">M2</div><div class="ms" style="grid-area:5/6/6/7">M3</div><div class="ms" style="grid-area:5/8/6/9">M4</div><div class="ms" style="grid-area:5/9/6/10">freeze</div><div class="ms" style="grid-area:5/10/6/11">race</div>
+</div>
+</div>
+<p style="font-size:14px;color:var(--mute)">Hatched: holiday weeks, the lab is probably closed. The evaluation date is an assumption.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Milestone</th><th>Date</th><th>Done when</th></tr></thead>
+<tbody>
+<tr><td>M1</td><td>20 Dec</td><td>Pure pursuit laps and rosbags from the real car; topic contract written down; acados builds.</td></tr>
+<tr><td>M2</td><td>3 Jan</td><td>The MPC drives 10 clean laps in the sim; the autotuned pure pursuit beats the hand-tuned one; tracker error measured.</td></tr>
+<tr><td>M3</td><td>17 Jan</td><td>In the sim, 10 laps with a slower opponent and two boxes, no contact in 5 runs; on the car, the MPC drives 10 laps at 50–60 % speed.</td></tr>
+<tr><td>M4</td><td>31 Jan</td><td>Race-ready: 10 consistent laps on the car at target speed, static avoidance on the car, moving avoidance at low speed.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section id="status" class="band alt">
+<div class="wrap">
+<h2>Week 1: the tooling to drive the real car is ready to try</h2>
+<p class="intro">Everything below is one ROS 2 package, <code>real_car</code>. Each piece was run in the simulator on 16 Dec 2026; none of it has run on the real car yet.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Task</th><th>What it is</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Team launch file</td><td>Car or sim, localization, raceline, state machine and our controller in one command</td><td><span class="chip done">sim-tested</span> <span class="chip car">car next</span></td></tr>
+<tr><td>Car check: teleop, sensors</td><td>Rates and last values of LiDAR, VESC, IMU, joystick and localization</td><td><span class="chip done">sim-tested</span> <span class="chip car">car next</span></td></tr>
+<tr><td>Wheelbase and steering limit</td><td>Drives slow circles and computes the real steering angle from the IMU</td><td><span class="chip done">sim-tested</span> <span class="chip car">car next</span></td></tr>
+<tr><td>Pure pursuit at low speed</td><td>Follows the raceline at max 1 m/s, only while the deadman (RB) is held</td><td><span class="chip done">sim-tested</span> <span class="chip car">car next</span></td></tr>
+<tr><td>Autotuner skeleton</td><td>Sets parameters, resets the car, times laps, scores each trial</td><td><span class="chip done">sim-tested</span></td></tr>
+</tbody></table></div>
+<div class="next"><a href="week1.html">How each piece works</a><a class="ghost" href="run.html">Run it yourself</a></div>
+</div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>LamaRRacing · Uni Bonn Racing Lab, winter term 2026/27 · Riyaz, Shan and Deniston. Built on the lab's <code>racinglab_ws26_msd</code> stack (ROS 2 Humble, f1tenth_gym). Simulator videos and charts come from runs recorded on 16 Dec 2026 with <code>tools/record_sim.sh</code>.</p>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
