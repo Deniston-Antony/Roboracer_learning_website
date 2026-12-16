@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LamaRRacing plan review</title>
-<meta name="claude:search" content="Review of a student race car team's final project plan: the verdict, ten fixes ranked, the MPC setup they add up to, a check against every requirement in the brief, hours per person before and after a proposed rebalancing, pros and cons of the approach and of opponent tracking, and open questions for the instructors. Includes the team's pipeline diagram. Light and dark themes. Also a design review, plan critique or feasibility study.">
+<title>LamaRRacing plan</title>
+<meta name="claude:search" content="The updated plan of a student race car team's final project: the verdict, eleven fixes, the MPC setup they add up to, a check against every requirement in the brief, a ten-week schedule per person with a midterm and a final demo, hours per person, pros and cons of the approach and of opponent tracking, and open questions for the instructors. Includes the team's pipeline diagram. Light and dark themes. Also a project plan, schedule, design review or work breakdown.">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -13,52 +13,59 @@
 <body>
 <header class="band top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#ec7a34"/><path d="M5 19c4-9 10-12 15-11" stroke="#111827" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="20" cy="8" r="2.6" fill="#111827"/></svg>LamaRRacing</a>
-<nav aria-label="Pages"><a href="index.html">Overview</a><a href="plan.html" aria-current="page">Plan review</a><a href="tasks.html">Deniston's tasks</a><a href="week1.html">Week 1 build</a><a href="run.html">Run it</a></nav>
+<nav aria-label="Pages"><a href="index.html">Overview</a><a href="plan.html" aria-current="page">Plan</a><a href="tasks.html">Deniston's tasks</a><a href="week1.html">Week 1 build</a><a href="run.html">Run it</a></nav>
 <button id="theme" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span>Dark theme</span></button>
 </div></header>
 
 <main>
 <section class="band hero">
 <div class="wrap">
-<p class="kick">Plan review · 14 Dec 2026 · updated 16 Dec</p>
-<h1>The approach is right. Put the car on the track this week.</h1>
-<p class="lead">MPC with an autotuner and opponent tracking covers every item in the brief, and nine weeks is enough at about 200 hours each. Three changes matter most: test on the real car from week 1 instead of week 5, let the planner choose the passing side and the MPC only keep clear of it, and put the car's measured limits into the MPC before writing it.</p>
+<p class="kick">Track B plan · updated 15 Dec 2026 · week-1 status 16 Dec</p>
+<h1>The approach is right. Check the car this Friday, build the MPC from week 2.</h1>
+<p class="lead">A kinematic MPC with an autotuner and opponent tracking covers every item in the brief. Two dates shape the plan: the midterm lab presentation on Monday 11 January and the final real-car demo on Friday 19 February. Three changes matter most: get the car checked and driving in week 1, settle who decides the passing side, and put the car's measured limits into the MPC before writing it. Pure pursuit only checks the stack on the car; the race controller is the MPC.</p>
+<div class="figs">
+<div><b>10 weeks</b><span>to the final real-car demo on Fri 19 Feb 2027; two of them are holiday weeks</span></div>
+<div><b>Mon 11 Jan</b><span>midterm: MPC driving in the sim, tracker measured, autotuner working</span></div>
+<div><b>Fri 18 Dec</b><span>first access to the car and track; holiday access with our key is not confirmed</span></div>
+</div>
 <figure class="media" style="margin-top:28px">
-<img src="media/workflow.png" alt="The team's pipeline diagram as proposed in the review: LiDAR, perception, opponent tracker, avoidance planner, state machine, kinematic MPC and car, with FTG as fallback, and the offline map, raceline, autotuner and evaluation tools" width="2638" height="1082">
-<figcaption>The pipeline as the review proposed it, exported by the team. It shows the proposed owners (planner with Shan, FTG with Deniston); since then FTG stays with Shan and the planner move is open. Current owners: <a href="index.html#pipeline">overview</a>.</figcaption>
+<img src="media/workflow.png" alt="The team's pipeline diagram: LiDAR, perception, opponent tracker, avoidance planner, state machine, kinematic MPC and car, with FTG as fallback, and the offline map, raceline, autotuner and evaluation tools" width="2638" height="1082">
+<figcaption>The pipeline, exported by the team. It labels the avoidance planner with Shan; in the updated plan Riyaz and Shan share it until they settle the owner in week 2. FTG is with Deniston, as drawn. Current owners: <a href="index.html#pipeline">overview</a>.</figcaption>
 </figure>
 </div>
 </section>
 
 <nav class="band" aria-label="Sections" style="padding-block:4px;border-bottom:1px solid var(--line)"><div class="wrap scroll" style="display:flex;gap:24px;white-space:nowrap">
-<a href="#fixes" style="padding:12px 0">Fixes</a><a href="#brief" style="padding:12px 0">Brief check</a><a href="#hours" style="padding:12px 0">Hours</a><a href="#proscons" style="padding:12px 0">Pros and cons</a><a href="#tracking" style="padding:12px 0">Opponent tracking</a><a href="#questions" style="padding:12px 0">Questions</a>
+<a href="#fixes" style="padding:12px 0">Fixes</a><a href="#brief" style="padding:12px 0">Brief check</a><a href="#weeks" style="padding:12px 0">Week by week</a><a href="#hours" style="padding:12px 0">Hours</a><a href="#proscons" style="padding:12px 0">Pros and cons</a><a href="#tracking" style="padding:12px 0">Opponent tracking</a><a href="#questions" style="padding:12px 0">Questions</a>
 </div></nav>
 
 <section id="fixes" class="band">
 <div class="wrap">
-<h2>Ten things to fix before writing code</h2>
+<h2>Eleven things to fix before writing code</h2>
 <p class="intro">Each comes from the lab's stack (<code>racinglab_ws26_msd</code>), the team repo or the HW4 results. The first three change the plan; the rest change how it's built.</p>
 <ol class="steps">
-<li><h3>Drive the real car from week 1</h3><p>The deck put the car in weeks 5–6, and the lab is probably closed from about 21 Dec to 6 Jan. Cartographer lag, steering offset, actuation latency and the throttle ramp only show up on the car. <b>Fix:</b> pure pursuit laps and rosbags this week; the MPC on the car at 50 % speed by 17 Jan.</p></li>
-<li><h3>Give obstacle avoidance one owner</h3><p>The deck makes the opponent a corridor constraint inside the MPC, the node list adds a separate avoidance planner, and the stack's state machine already has trailing, overtaking and avoidance states that expect a planner on <code>/planner/avoidance/otwpnts</code>. "Stay outside the corridor" means "pass left or right", and a gradient-based MPC can't choose that itself. <b>Fix:</b> the planner and state machine decide trail, left or right, with hysteresis; the MPC turns the chosen side into soft bounds on d.</p></li>
-<li><h3>Make the fallback switch fast</h3><p>The controller master switches only after <code>rate × 3</code> failed iterations (<code>controller.py</code>, line 91): about 3 s at 60 Hz, or 15 m at 5 m/s. Only raised exceptions count, and it never switches back by itself. <b>Fix:</b> when the solver fails, returns NaN or runs past about 15 ms, return the previous plan's next command and call <code>self.deactivate()</code>; decide who re-enables the MPC (the state machine, through <code>/controller/cmd</code>).</p></li>
-<li><h3>Put the car's real numbers into the model</h3><p>The deck uses L = 0.36 m and |δ| ≤ 0.5 rad. The stack has a wheelbase of 0.33 m (<code>vesc.yaml</code>), lf + lr = 0.307 m in the sim, a steering limit of 0.4189 rad and a servo rate of 3.2 rad/s. <b>Fix:</b> measure the car (now possible with <a href="week1.html#steering"><code>measure</code></a>), keep one parameter file for the sim and one for the car, and make δ a state with steering rate as the input.</p></li>
-<li><h3>Match the speed profile to how the car brakes</h3><p>The planner's <code>ggv.csv</code> allows 12 m/s², and the avz2 raceline in <code>src/</code> brakes from 8.2 to 2.6 m/s. On the car the throttle interpolator ramps speed at 2.5 m/s²; the sim allows 9.51. That braking takes about 12 m at 2.5 m/s², more than the roughly 8 m a 1 s horizon sees. <b>Fix:</b> regenerate racelines with limits the car reaches, use the same limits in the MPC, and add the ramp to the sim so the autotuner can't tune for braking the car can't do.</p></li>
+<li><h3>Check the car this week, drive it from Friday</h3><p>Car and track access starts on Friday 18 December; access over the holidays is possible with the key but not confirmed. Cartographer lag, steering offset, actuation latency and the throttle ramp only show up on the car. <b>Fix:</b> on Friday, check that the car drives under teleop and that the LiDAR, IMU and odometry topics are alive; record the first rosbags; run pure pursuit at low speed to check the stack end to end. The MPC on the car at 50 % speed by 24 Jan.</p></li>
+<li><h3>Settle who owns obstacle avoidance</h3><p>The deck makes the opponent a corridor constraint inside the MPC, the node list adds a separate avoidance planner, and the stack's state machine already has trailing, overtaking and avoidance states that expect a planner on <code>/planner/avoidance/otwpnts</code>. "Stay outside the corridor" means "pass left or right", and a gradient-based MPC can't choose that itself. <b>Fix:</b> the planner and state machine decide trail, left or right, with hysteresis; the MPC turns the chosen side into soft bounds on d. Owners: Riyaz and Shan, settled between them in week 2.</p></li>
+<li><h3>Make the fallback switch fast</h3><p>The controller master switches only after <code>rate × 3</code> failed iterations (<code>controller.py</code>, line 91): about 3 s at 60 Hz, or 15 m at 5 m/s. Only raised exceptions count, and it never switches back by itself. <b>Fix:</b> when the solver fails, returns NaN or runs past about 15 ms, return the previous plan's next command and call <code>self.deactivate()</code>; the master runs FTG on the next tick. Decide who re-enables the MPC (the state machine, through <code>/controller/cmd</code>).</p></li>
+<li><h3>Put the car's real numbers into the model</h3><p>The deck uses L = 0.36 m and |δ| ≤ 0.5 rad. The stack has a wheelbase of 0.33 m (<code>vesc.yaml</code>), lf + lr = 0.307 m in the sim, a steering limit of 0.4189 rad and a servo rate of 3.2 rad/s. <b>Fix:</b> measure the car on Friday (with <a href="week1.html#steering"><code>measure</code></a>), keep one parameter file for the sim and one for the car, and make δ a state with steering rate as the input.</p></li>
+<li><h3>Match the speed profile to how the car brakes</h3><p>The planner's <code>ggv.csv</code> allows 12 m/s², and the avz2 raceline in <code>src/</code> brakes from 8.2 to 2.6 m/s. On the car the throttle interpolator ramps speed at 2.5 m/s²; the sim allows 9.51. That braking takes about 12 m at 2.5 m/s², more than the roughly 8 m a 1 s horizon sees. <b>Fix:</b> regenerate racelines with limits the car reaches, use the same limits in the MPC, and add the ramp to the sim so the autotuner can't tune for braking the car can't do (or ask to raise <code>max_acceleration</code>).</p></li>
 <li><h3>Command speed, not acceleration</h3><p>The controller interface returns speed, acceleration and steering, and the acceleration goes unused downstream. <b>Fix:</b> send the predicted speed one or two steps ahead, and predict the start state forward by the measured delay before each solve.</p></li>
-<li><h3>Choose acados now</h3><p>The container has CasADi 3.6.7 but neither acados nor Optuna. CasADi with IPOPT is fine for a prototype, but its solve time varies, often tens of milliseconds; acados with SQP-RTI typically needs about a millisecond for a model this small. The lab's own export in <code>planner_gui/acados_ocp.json</code> suggests its full stack uses acados. <b>Fix:</b> add acados to the Dockerfile in week 1 and time a solve on the NUC. If it still blocks at the end of week 3, switch to MPPI in numpy.</p></li>
-<li><h3>Budget time for the state machine</h3><p>Trailing, overtaking and avoidance need <code>/global_waypoints_scaled</code>, which nothing publishes; none of them is in a race state; and <code>overtaking.py</code> reads <code>beh_states.a.n_loc_wpnts</code>, most likely a typo. <b>Fix:</b> publish the scaled waypoints, add the states to head-to-head, and test every transition in the sim.</p></li>
-<li><h3>Tighten the autotuner's score</h3><p>"Consistently for 10 laps" isn't in J yet, and the sim runs only in real time: about 30–60 s per 3-lap trial. <b>Fix:</b> J = mean lap time + λ·lap-time spread + w·max|d|; a crash ends the trial with a penalty that shrinks with distance covered; re-run the best five over 10 laps; randomise noise and latency; tune overnight with several sims on separate <code>ROS_DOMAIN_ID</code>s. The skeleton already does the first two (<a href="week1.html#tune">Week 1</a>).</p></li>
-<li><h3>Commit pure pursuit to the team repo</h3><p>HW5's pure pursuit wasn't in the repo, and the stack's <code>compute_pp_steering()</code> is still a TODO. It's the autotuner's first target and the backup race controller. <b>Done:</b> <code>real_car/pure_pursuit.py</code>, on the Deniston_Lamar branch.</p></li>
+<li><h3>Choose acados, starting in week 2</h3><p>The container has CasADi 3.6.7 but neither acados nor Optuna. CasADi with IPOPT is fine for a prototype, but its solve time varies, often tens of milliseconds; acados with SQP-RTI typically needs about a millisecond for a model this small. The lab's export in <code>planner_gui/acados_ocp.json</code> suggests its full stack uses acados. <b>Fix:</b> Riyaz's first MPC task in week 2: add acados to <code>Dockerfile.x86</code> on the laptops and solve a tiny example; ask the lab staff before rebuilding the car's image; time a solve on the NUC once the car is reachable. If acados still blocks at the end of week 3, switch to MPPI in numpy.</p></li>
+<li><h3>Budget time for the state machine</h3><p>Trailing, overtaking and avoidance need <code>/global_waypoints_scaled</code>, which nothing publishes; none of them is in a race state; and <code>overtaking.py</code> reads <code>beh_states.a.n_loc_wpnts</code>, most likely a typo. They have never run in this stack. <b>Fix:</b> publish the scaled waypoints (a good home for the speed-ladder scale), add the states to <code>head_to_head</code>, and test every transition in the sim.</p></li>
+<li><h3>Tighten the autotuner's score</h3><p>"Consistently for 10 laps" isn't in J yet. The lap analyser and crash detection aren't launched by default, and the sim runs only in real time: about 30–60 s per 3-lap trial, or 60–120 trials an hour. <b>Fix:</b> J = mean lap time + λ·lap-time spread + w·max|d|; a crash ends the trial with a penalty that shrinks with distance covered; re-run the best five over 10 laps; randomise noise and latency; don't tune N or dt, which are fixed at code generation; run several sims overnight on separate <code>ROS_DOMAIN_ID</code>s. The skeleton already does the first two (<a href="week1.html#tune">Week 1</a>).</p></li>
+<li><h3>Use pure pursuit only to check the stack</h3><p>The brief for Track B asks for an MPC, so pure pursuit is not a race controller here. It is still the quickest way to check localization, drive commands, the mux and the throttle ramp on the car before the MPC exists, and it is the autotuner's first test target. <b>Done 16 Dec:</b> <code>real_car/pure_pursuit.py</code> on the Deniston_Lamar branch, run in the sim. Next: on the car on Friday at low speed.</p></li>
+<li><h3>Adapt the HW4 nodes to the real car</h3><p>Perception, the tracker prototype and FTG were built and tuned in the sim. The real LiDAR has different noise, reflections and beams that hit the car's own body, and on the track you need to see what each node is doing. <b>Fix:</b> re-tune perception (wall margin, size limits, minimum points) and FTG (body beams, speed cap) on real rosbags; set the tracker's noise values from real data; add RViz markers for detections, tracks, predictions, the avoidance corridor and the MPC's predicted path.</p></li>
 </ol>
 <div class="card spec" style="margin-top:26px">
 <h3>The MPC setup these fixes add up to</h3>
 <dl>
 <dt>State and input</dt><dd>x = [s, d, eψ, v, δ], u = [a, δ̇]; N = 20 steps of 0.05 s (1 s)</dd>
-<dt>Model</dt><dd>Frenet bicycle equations plus δ̇ as the steering input; κ(s) per stage at the previous solution's predicted s</dd>
+<dt>Model</dt><dd>kinematic Frenet bicycle equations plus δ̇ as the steering input; κ(s) per stage at the previous solution's predicted s</dd>
 <dt>Hard limits</dt><dd>|δ| ≤ the measured limit (about 0.42 rad), |δ̇| ≤ 3.2 rad/s, a between the car's real braking and acceleration</dd>
 <dt>Soft limits</dt><dd>−d_right + m ≤ d ≤ d_left − m; the obstacle-side bound from the planner; v²·|tan δ| / L ≤ a_lat,max</dd>
 <dt>Cost</dt><dd>w_d·d² + w_ψ·eψ² + w_v·(v − v_ref)² + w_a·a² + w_δ̇·δ̇², with the weights as runtime parameters so the autotuner can set them</dd>
 <dt>Output</dt><dd>speed and δ from the step that matches the measured delay; warm start from the shifted last solution</dd>
+<dt>Extension</dt><dd>dynamic MPC with Pacejka tyres, only if M4 is reached early; tyre data recorded on the car in weeks 7–8 keeps the option open</dd>
 </dl>
 </div>
 </div>
@@ -70,49 +77,93 @@
 <div class="tw"><table class="stack">
 <thead><tr><th>Brief asks for</th><th>Our answer</th><th>Verdict</th><th>Condition</th></tr></thead>
 <tbody>
-<tr><td>10 consistent, fast laps; pure pursuit or better</td><td>Kinematic MPC, pure pursuit as backup, speed ladder</td><td><span class="chip done">meets</span></td><td>"Fast" comes mostly from the speed profile; the lap-time spread goes into the autotuner's score.</td></tr>
+<tr><td>10 consistent, fast laps</td><td>Kinematic MPC, speed ladder; pure pursuit only to check the stack</td><td><span class="chip done">meets</span></td><td>"Fast" comes mostly from the speed profile; the lap-time spread goes into the autotuner's score.</td></tr>
 <tr><td>Static and moving obstacles, including the opponent</td><td>Perception → tracker → planner → state machine → MPC bounds</td><td><span class="chip done">meets</span></td><td>Once fix 2 settles which part chooses the side.</td></tr>
 <tr><td>New track, map one day before</td><td>Raceline in the planner GUI, overnight autotune, check laps at reduced speed</td><td><span class="chip done">meets</span></td><td>Ask what "map layout" means (see the questions).</td></tr>
 <tr><td>Don't break the car</td><td>Sim first, speed ladder, deadman, FTG fallback, a rosbag of every run</td><td><span class="chip done">meets</span></td><td>Once the fallback switch is fast (fix 3).</td></tr>
-<tr><td>Track B: MPC or MPPI with a controller-agnostic autotuner</td><td>Bayesian optimisation over parameter names and ranges in one YAML, set through ROS parameters</td><td><span class="chip done">meets</span></td><td>Run it on pure pursuit, MPC and FTG to show it's controller-agnostic.</td></tr>
+<tr><td>Track B: MPC or MPPI with a controller-agnostic autotuner</td><td>Kinematic MPC; Bayesian optimisation over parameter names and ranges in one YAML, set through ROS parameters</td><td><span class="chip done">meets</span></td><td>Run the autotuner on pure pursuit, the MPC and FTG to show it's controller-agnostic. Dynamic MPC is an optional extension.</td></tr>
 <tr><td>Track B: one extra module</td><td>Opponent tracking</td><td><span class="chip done">meets</span></td><td>If it goes past the HW4 bonus (below).</td></tr>
 </tbody></table></div>
 </div>
 </section>
 
-<section id="hours" class="band">
+<section id="weeks" class="band">
 <div class="wrap">
-<h2>About 200 hours each, if the planner moves</h2>
-<p class="intro">The original split gives Riyaz both new parts on the critical path, the MPC and the avoidance planner. The review proposed moving the planner to Shan and FTG to Deniston. FTG stays with Shan; the planner move is still open.</p>
-<div class="legend"><span><i class="box" style="background:var(--s1)"></i>current split</span><span><i class="box" style="background:var(--s2)"></i>review's proposal</span></div>
-<div class="bars" role="img" aria-label="Hours per person, current split against the proposal: Riyaz 244 against 196, Shan 153 against 189, Deniston 194 against 206.">
-<div class="lbl"><b>Riyaz</b><span>MPC, planner</span></div>
-<div><p>current 244 h (206–281)</p><div class="bar"><i style="left:0;width:81.3%"></i></div><p>proposed 196 h (166–226)</p><div class="bar"><i class="alt" style="left:0;width:65.3%"></i></div></div>
-<div class="lbl"><b>Shan</b><span>perception, tracking, FTG</span></div>
-<div><p>current 153 h (126–181)</p><div class="bar"><i style="left:0;width:51%"></i></div><p>proposed 189 h (156–221)</p><div class="bar"><i class="alt" style="left:0;width:63%"></i></div></div>
-<div class="lbl"><b>Deniston</b><span>autotuner, tools</span></div>
-<div><p>current 194 h (161–226)</p><div class="bar"><i style="left:0;width:64.7%"></i></div><p>proposed 206 h (171–241), with FTG: declined</p><div class="bar"><i class="alt" style="left:0;width:68.7%"></i></div></div>
-</div>
-<p style="font-size:14px;color:var(--mute)">Bars show the midpoint on a 0–300 h scale.</p>
+<h2>Week by week, with the midterm on 11 January and the demo on 19 February</h2>
 <div class="tw"><table class="stack">
-<thead><tr><th>Work package</th><th>Owner now</th><th class="num">Hours</th></tr></thead>
+<thead><tr><th>Weeks</th><th>Riyaz: MPC and control</th><th>Shan: perception, tracking, planner</th><th>Deniston: autotuner, tools, fallback</th><th>Done when</th></tr></thead>
 <tbody>
-<tr><td>Kinematic MPC</td><td>Riyaz</td><td class="num">90–120</td></tr>
-<tr><td>MPC obstacle bounds, trailing speed, fast fallback switch</td><td>Riyaz</td><td class="num">10–15</td></tr>
-<tr><td>Avoidance planner and state machine work</td><td>Riyaz (proposed: Shan)</td><td class="num">40–55</td></tr>
-<tr><td>Perception re-tuning</td><td>Shan</td><td class="num">15–25</td></tr>
-<tr><td>Opponent tracker, from the HW4 prototype</td><td>Shan</td><td class="num">35–50</td></tr>
-<tr><td>FTG fallback</td><td>Shan</td><td class="num">10–15</td></tr>
-<tr><td>Autotuner</td><td>Deniston</td><td class="num">55–75</td></tr>
-<tr><td>Evaluation tools</td><td>Deniston</td><td class="num">20–30</td></tr>
-<tr><td>Real-car tooling</td><td>Deniston</td><td class="num">20–30</td></tr>
-<tr><td>Shared: integration and sim tests, track sessions, drill, report and slides, meetings</td><td>everyone</td><td class="num">66–91 each</td></tr>
+<tr><td>W1 · 14–20 Dec<br><span style="font-weight:400;color:var(--mute)">car on Friday only</span></td>
+<td>Other commitments this week; MPC work starts in week 2. Joins the Friday car check if possible.</td>
+<td>Friday: rosbags on the track (boxes, a parked car, a pushed car). The HW4 tracker publishes <code>/perception/obstacles</code> in the stack's format.</td>
+<td>Friday: car check (teleop, sensors), measure wheelbase and steering limit, pure pursuit at low speed to check the stack. Team launch file. Autotuner skeleton: reset, set parameters, read lap times. <span style="color:var(--mute)">All built and run in the sim on 16 Dec.</span></td>
+<td><b>M1:</b> the car drives and its sensors work; first rosbags recorded; pure pursuit committed.</td></tr>
+<tr><td>W2–3 · 21 Dec–3 Jan<br><span style="font-weight:400;color:var(--mute)">holidays, car access uncertain</span></td>
+<td>acados into the Docker image, tiny example solved. MPC model and cost, then as a controller in the stack tracking the raceline in the sim: δ as a state, soft track bounds, speed command, <code>self.deactivate()</code> on failure, solve times logged.</td>
+<td>Topic contract written down with Riyaz. Tracker: 1 s prediction, static/moving hysteresis, Q and R from the bags, error against the sim's true opponent pose. Perception tuned on the real bags; RViz markers.</td>
+<td>Autotuner tunes pure pursuit in the sim end to end (Optuna, YAML, SQLite). Racelines regenerated with real limits; throttle ramp added to the sim. FTG adapted to the real LiDAR. First eval scripts.</td>
+<td>acados builds and solves; the MPC drives in the sim. If the lab is open: extra car sessions for rosbags.</td></tr>
+<tr><td>W4 · 4–10 Jan<br><span style="font-weight:400;color:var(--mute)">car available</span></td>
+<td>MPC to 10 clean laps in the sim; solve timed on the NUC. Midterm slides on the MPC.</td>
+<td>Avoidance planner started with Riyaz (owner settled). Tracker error report. Midterm slides on tracking.</td>
+<td>Autotuned pure pursuit against hand-tuned. Midterm slides on the autotuner and the car checks.</td>
+<td><b>M2, midterm on Mon 11 Jan:</b> the MPC drives 10 clean laps in the sim; tracker error measured; autotuner shown working.</td></tr>
+<tr><td>W5–6 · 11–24 Jan</td>
+<td>MPC on the car at 50 % speed: latency, steering offset. Trailing speed. Side bounds from the planner.</td>
+<td>Avoidance planner on <code>/planner/avoidance/otwpnts</code>. Publish <code>/global_waypoints_scaled</code>. Trailing, overtaking and avoidance states in <code>head_to_head</code>. Sim races against a slower opponent and boxes.</td>
+<td>Autotuner on the MPC weights with noise and latency randomised. FTG handover: speed cap, no reversing at speed. Failure-injection test. Launch-all, bag recorder, checklist.</td>
+<td><b>M3, 24 Jan:</b> in the sim, 10 laps with a slower opponent and two boxes, no contact in 5 runs; on the car, the MPC drives 10 laps at 50–60 %.</td></tr>
+<tr><td>W7–8 · 25 Jan–7 Feb<br><span style="font-weight:400;color:var(--mute)">2–3 track sessions a week</span></td>
+<td>Speed ladder in 10 % steps. Fix model mismatch. Final MPC tuning on the car. Record tyre data (circles, steering steps) for the optional dynamic MPC.</td>
+<td>Tracker and planner on the car: boxes first, then a slow moving car with the other team; motion capture as ground truth.</td>
+<td>Check the sim-tuned values on the car. Eval report after each session. Harden the tooling.</td>
+<td><b>M4, race-ready by 7 Feb:</b> 10 consistent laps on the car at target speed; static avoidance on the car; moving avoidance at low speed.</td></tr>
+<tr><td>W9 · 8–14 Feb</td>
+<td colspan="3">Everyone: a day-before drill on a layout we haven't driven: map, raceline, autotune, check laps, timing every step (aim for under 6 h). Draft the report and slides. Code freeze at the end of the week. Dynamic MPC only if M4 landed early.</td>
+<td>The drill fits in a day; after the freeze, only parameters change.</td></tr>
+<tr><td>W10 · 15–19 Feb</td>
+<td colspan="3">Everyone: buffer, the real day-before routine, the final demo.</td>
+<td>Final real-car demo, Fri 19 Feb.</td></tr>
 </tbody></table></div>
-<p>A lean version still covers the brief at about 155–170 h each (18 h a week): the MPC follows the planner's path without its own obstacle bounds, the autotuner and eval tools stay minimal, one fewer track session a week.</p>
+<p class="note"><b>Decision points.</b> End of week 3 (3 Jan): if acados still blocks, switch to MPPI in numpy so the midterm still shows a model-based controller in the sim. 31 Jan: if the MPC can't drive 10 consistent laps on the car at 70 % speed or more, stop adding features and spend week 8 on consistency at the speed it can hold. Pure pursuit is only for checking the stack, not for racing.</p>
 </div>
 </section>
 
-<section id="proscons" class="band alt">
+<section id="hours" class="band alt">
+<div class="wrap">
+<h2>Roughly 180–220 hours each over ten weeks</h2>
+<p class="intro">The MPC stays with Riyaz and is the critical path. The avoidance planner is shared by Riyaz and Shan until they settle its owner, so its hours are split in half. Adapting the HW4 nodes to the real car is new work, shared by Shan and Deniston.</p>
+<div class="bars" role="img" aria-label="Hours per person, midpoint and range: Riyaz 220 hours (186 to 254), Shan 177 hours (146 to 209), Deniston 218 hours (181 to 256).">
+<div class="lbl"><b>Riyaz</b><span>MPC, planner (shared)</span></div>
+<div><p>220 h (186–254)</p><div class="bar"><i class="range" style="left:62%;width:22.7%"></i><u style="left:73.3%"></u></div></div>
+<div class="lbl"><b>Shan</b><span>perception, tracking, planner (shared)</span></div>
+<div><p>177 h (146–209)</p><div class="bar"><i class="range" style="left:48.7%;width:21%"></i><u style="left:59%"></u></div></div>
+<div class="lbl"><b>Deniston</b><span>autotuner, tools, FTG</span></div>
+<div><p>218 h (181–256)</p><div class="bar"><i class="range" style="left:60.3%;width:25%"></i><u style="left:72.7%"></u></div></div>
+</div>
+<p style="font-size:14px;color:var(--mute)">Scale 0–300 h. Shaded: the range; tick: the midpoint. Each total is the person's work packages below plus 66–91 h of shared work.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Work package</th><th>Owner</th><th class="num">Hours</th></tr></thead>
+<tbody>
+<tr><td>Kinematic MPC, from week 2</td><td>Riyaz</td><td class="num">90–120</td></tr>
+<tr><td>MPC obstacle bounds, trailing speed, fast fallback switch</td><td>Riyaz</td><td class="num">10–15</td></tr>
+<tr><td>Avoidance planner and state machine work</td><td>Riyaz + Shan (to be decided)</td><td class="num">40–55, split for now</td></tr>
+<tr><td>Perception re-tuning on the real car</td><td>Shan</td><td class="num">15–25</td></tr>
+<tr><td>Opponent tracker, from the HW4 prototype</td><td>Shan</td><td class="num">35–50</td></tr>
+<tr><td>Real-car adaptation of the HW4 nodes: perception, tracker, FTG, RViz markers</td><td>Shan + Deniston</td><td class="num">20–30, split</td></tr>
+<tr><td>Autotuner</td><td>Deniston</td><td class="num">55–75</td></tr>
+<tr><td>Evaluation tools</td><td>Deniston</td><td class="num">20–30</td></tr>
+<tr><td>Real-car tooling</td><td>Deniston</td><td class="num">20–30</td></tr>
+<tr><td>FTG fallback</td><td>Deniston</td><td class="num">10–15</td></tr>
+<tr><td>Shared: integration and sim tests, track sessions, midterm and final slides, day-before drill, report, meetings</td><td>everyone</td><td class="num">66–91 each</td></tr>
+<tr><td>Extension: dynamic MPC with tyre identification</td><td>Riyaz</td><td class="num">+30–50, only after M4</td></tr>
+<tr><td>Optional: learned opponent model</td><td>Shan</td><td class="num">+10–15</td></tr>
+</tbody></table></div>
+<p>If that is too much, a lean version still covers the brief: the MPC follows the planner's path without its own obstacle bounds, the autotuner and eval tools stay minimal, and one fewer track session a week. At 25–30 h per credit, check what the lab has left after HW1–5.</p>
+</div>
+</section>
+
+<section id="proscons" class="band">
 <div class="wrap">
 <h2>MPC is the right family; its risk is time, not fit</h2>
 <div class="grid2">
@@ -123,13 +174,14 @@
 <li>Steering, speed and track limits sit inside the controller, which suits "don't break the car".</li>
 <li>The stack is built for it: main and fallback controller slots, trailing and overtaking states, obstacle and MPC message types, a lap analyser and crash detection.</li>
 <li>HW4 already gives perception (3–5 ms per scan, 0.15–0.21 m RMS error) and a tracker prototype.</li>
-<li>It makes a strong report: autotuned against hand-tuned, MPC against pure pursuit, tracker against ground truth.</li>
+<li>It makes a strong report: autotuned against hand-tuned, MPC against the stack's baseline, tracker against ground truth, and later kinematic against dynamic.</li>
 </ul></div>
 <div><h3>What can go wrong</h3>
 <ul class="pl">
-<li>The MPC is the critical path; it depends on one person and on a solver that isn't installed yet.</li>
-<li>A kinematic model ignores tyre slip, so near the grip limit it's wrong. Expect lap times close to a well-tuned pure pursuit; the MPC's gain is limits and obstacle handling.</li>
-<li>Sim and car differ: braking (9.51 against 2.5 m/s²), localization noise, and the sim only runs in real time. Every sim-tuned value needs a check on the car.</li>
+<li>The MPC is the critical path; it depends on one person and on a solver that isn't installed yet, and it starts only in week 2.</li>
+<li>A kinematic model ignores tyre slip, so near the grip limit it's wrong. The MPC's real gain is limits and obstacle handling; the dynamic model is the extension for speed.</li>
+<li>Sim and car differ: braking (9.51 against 2.5 m/s²), localization noise (white in the sim, lag and jumps from Cartographer), and the sim only runs in real time. Every sim-tuned value needs a check on the car.</li>
+<li>Car access is uncertain over the holidays, and the midterm comes only a week after them.</li>
 <li>Six nodes in a chain mean integration bugs, and the overtaking states have never run in this stack.</li>
 <li>Hard obstacle constraints can make the problem infeasible; soften them.</li>
 </ul></div>
@@ -148,65 +200,65 @@
 </div>
 </section>
 
-<section id="tracking" class="band">
+<section id="tracking" class="band alt">
 <div class="wrap">
 <h2>Opponent tracking is the right extra module, if it goes past HW4</h2>
 <div class="grid2">
 <div><h3>Why it's the right pick</h3>
 <ul class="pl">
 <li>It counts twice: it is the Track B module, and the core requirement (moving obstacles, including the opponent) needs it anyway, because trailing and overtaking need the opponent's speed.</li>
-<li>Head start: the HW4 tracker already does Hungarian matching with gates, a constant-velocity Kalman filter on [s, d, vs, vd] with s wrapped round the track, a 0.5 m/s static test, confirm after 0.25 s and drop after 2 s.</li>
+<li>Head start: the HW4 tracker already does matching with gates, a constant-velocity Kalman filter on [s, d, vs, vd] with s wrapped round the track, a 0.5 m/s static test, confirm after 0.25 s and drop after 2 s.</li>
 <li>Measurable: the sim publishes the opponent's true pose, and motion capture gives ground truth on the track.</li>
 <li>No new hardware and no driving at the grip limit.</li>
 </ul></div>
 <div><h3>What to watch</h3>
 <ul class="pl">
-<li>It is only as good as perception: HW4 had a false obstacle in 3–16 % of frames, mostly wall points when localization drifts.</li>
+<li>It is only as good as perception: false obstacles, mostly wall points when localization drifts, make the car trail or swerve for nothing. Re-tune on real rosbags.</li>
 <li>Constant velocity in Frenet is wrong when the opponent brakes or changes line, and the error grows over a 1 s prediction.</li>
-<li>Testing against a real moving car needs the other team's car; agree on low-speed sessions.</li>
+<li>Testing against a real moving car needs the other team's car or a teleoperated one; agree on low-speed sessions.</li>
 <li>Because the HW4 prototype exists, the module has to go visibly further to count as new work.</li>
 </ul></div>
 </div>
 <h3>To make it count</h3>
 <ol class="pl">
 <li>Publish the 1 s prediction with its covariance and use it in the planner and the MPC.</li>
-<li>Report against ground truth, in sim and with motion capture: position and speed RMSE, prediction error at 0.5 s and 1 s, tracks kept through occlusion, ID switches (task E4).</li>
-<li>Optional: learn the opponent's line over laps and show it predicts better than constant velocity.</li>
+<li>Report against ground truth, in the sim and with motion capture: position and speed RMSE, prediction error at 0.5 s and 1 s, tracks kept through occlusion, ID switches (task E4).</li>
+<li>Optional: learn the opponent's line over laps (mean d and vs per 0.5 m of s) and show it predicts better than constant velocity.</li>
 </ol>
 </div>
 </section>
 
-<section id="questions" class="band alt">
+<section id="questions" class="band">
 <div class="wrap">
 <h2>Settle these with the instructors</h2>
 <div class="grid2">
 <div><h3>Questions</h3>
 <ol class="pl">
-<li>"Map layout a day before": a map file or a drawing? If a drawing, is there track time to map it, and a sim map for the overnight autotune?</li>
+<li>Can we use the lab and the track over the holidays (21 Dec–6 Jan) with our key, and is car access 24/7 after that?</li>
+<li>What should the midterm presentation on 11 January show, and how long is it?</li>
+<li>"Map layout a day before": a map file (pgm, yaml, pbstream) or a drawing? If a drawing, is there track time to map it, and a sim map for the overnight autotune?</li>
 <li>Can we use the lab's acados MPC export in <code>planner_gui</code> as a reference?</li>
 <li>Does building on the HW4 tracker count for the extra module?</li>
-<li>Head-to-head rules: start positions, overtaking etiquette, what counts as contact, how laps are timed.</li>
+<li>Head-to-head rules for the demo on 19 February: start positions, overtaking etiquette, what counts as contact, how laps are timed.</li>
 <li>May we raise the throttle interpolator's <code>max_acceleration</code> above 2.5 m/s²?</li>
-<li>The exact evaluation date, track time shared with the other team, and motion-capture access.</li>
-<li>If the MPC isn't race-ready, may we race with pure pursuit and show the MPC separately?</li>
+<li>Track time shared with the other team, and motion-capture access for testing.</li>
 </ol></div>
-<div><h3>Deck edits</h3>
+<div><h3>Deck edits for the midterm</h3>
 <ul class="pl">
 <li>Slide 1: names and the date.</li>
 <li>Slide 5: the avoidance planner and state machine between the tracker and the MPC; the MPC and FTG inside the controller master.</li>
-<li>Slide 6: |δ| ≤ the measured limit, the measured L, steering rate as an input, soft bounds, speed as the command.</li>
+<li>Slide 6: |δ| ≤ the measured limit (about 0.42 rad), the measured L, steering rate as an input, soft bounds, speed as the command; dynamic MPC as the extension.</li>
 <li>Slide 7: lap-time spread in J, a crash as a failed trial.</li>
-<li>Slide 10: owners, and the real car in week 1.</li>
+<li>Slide 10: the owners, the car from Friday 18 Dec, the midterm on 11 Jan and the demo on 19 Feb.</li>
 <li>Slide 11: the questions on the left.</li>
 </ul></div>
 </div>
-<p class="note"><b>Decision on 24 Jan.</b> If the MPC can't drive 10 consistent laps on the car at 70 % speed or more, race with the autotuned pure pursuit on the same obstacle stack and show the MPC in the sim and at low speed. Check with the instructors that Track B is then judged on the MPC shown separately.</p>
 </div>
 </section>
 </main>
 
 <footer class="band"><div class="wrap">
-<p>Assumes the evaluation is on Fri 12 Feb 2027 and the lab is closed from about 21 Dec to 6 Jan. Hours are planning estimates, about ±20 %. Checked against the lab's stack, the team repo, the HW4 results, the project brief and the team's approach deck.</p>
+<p>Dates: midterm lab presentation Mon 11 Jan 2027, final real-car demo Fri 19 Feb 2027, first car access Fri 18 Dec 2026. Holiday access and 24/7 access are not confirmed. If something slips, cut the buffer week first, then shorten the drill; M4 has to land at least a week before the demo. Hours are planning estimates, about ±20 %. Plan updated 15 Dec 2026; week-1 status as of 16 Dec.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>

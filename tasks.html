@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deniston's project tasks</title>
-<meta name="claude:search" content="Task list for one member of a student race car team: twenty tasks in three groups (autotuner, evaluation tools, real-car tooling) with weeks, hour estimates, done-when criteria and status, an hours chart by group and a week-by-week plan. Light and dark themes with orange accents. Also a work breakdown, backlog or personal project plan.">
+<meta name="claude:search" content="Task list for one member of a student race car team: twenty-two tasks in four groups (autotuner, evaluation tools, real-car tooling, FTG fallback) with weeks, hour estimates, done-when criteria and status, an hours chart by group and a ten-week plan to a midterm and a final demo. Light and dark themes with orange accents. Also a work breakdown, backlog or personal project plan.">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -13,20 +13,20 @@
 <body>
 <header class="band top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#ec7a34"/><path d="M5 19c4-9 10-12 15-11" stroke="#111827" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="20" cy="8" r="2.6" fill="#111827"/></svg>LamaRRacing</a>
-<nav aria-label="Pages"><a href="index.html">Overview</a><a href="plan.html">Plan review</a><a href="tasks.html" aria-current="page">Deniston's tasks</a><a href="week1.html">Week 1 build</a><a href="run.html">Run it</a></nav>
+<nav aria-label="Pages"><a href="index.html">Overview</a><a href="plan.html">Plan</a><a href="tasks.html" aria-current="page">Deniston's tasks</a><a href="week1.html">Week 1 build</a><a href="run.html">Run it</a></nav>
 <button id="theme" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span>Dark theme</span></button>
 </div></header>
 
 <main>
 <section class="band hero">
 <div class="wrap">
-<p class="kick">Deniston · autotuner, evaluation tools, real-car tooling</p>
-<h1>Twenty tasks that let the team tune and test without guessing</h1>
-<p class="lead">The autotuner finds controller parameters in the sim overnight; the evaluation tools turn every run into numbers; the car tooling makes a track session quick and safe. FTG stays with Shan.</p>
+<p class="kick">Deniston · autotuner, evaluation tools, real-car tooling, FTG fallback</p>
+<h1>Twenty-two tasks that let the team tune, test and fall back safely</h1>
+<p class="lead">The autotuner finds controller parameters in the sim overnight; the evaluation tools turn every run into numbers; the car tooling makes a track session quick and safe; FTG takes over the moment the MPC fails. The midterm is on Mon 11 Jan and the final demo on Fri 19 Feb.</p>
 <div class="figs">
-<div><b>≈ 194 h</b><span>95–135 h own work plus 66–91 h shared</span></div>
+<div><b>≈ 218 h</b><span>115–165 h own work plus 66–91 h shared</span></div>
 <div><b>10–12 h</b><span>a week over the holidays</span></div>
-<div><b>≈ 24 h</b><span>a week in the other weeks</span></div>
+<div><b>≈ 25 h</b><span>a week in the other eight weeks</span></div>
 </div>
 </div>
 </section>
@@ -34,22 +34,24 @@
 <section class="band">
 <div class="wrap">
 <h2>Most of the hours go into the autotuner</h2>
-<div class="bars" role="img" aria-label="Hours by group, range: autotuner 55 to 75, evaluation tools 20 to 30, real-car tooling 20 to 30, shared team work 66 to 91.">
+<div class="bars" role="img" aria-label="Hours by group, range: autotuner 55 to 75, evaluation tools 20 to 30, real-car tooling 20 to 30, FTG fallback and its real-car adaptation 20 to 30, shared team work 66 to 91.">
 <div class="lbl"><b>Autotuner</b><span>A1–A8</span></div><div><p>55–75 h</p><div class="bar"><i style="left:55%;width:20%"></i></div></div>
 <div class="lbl"><b>Evaluation tools</b><span>E1–E6</span></div><div><p>20–30 h</p><div class="bar"><i style="left:20%;width:10%"></i></div></div>
 <div class="lbl"><b>Real-car tooling</b><span>T1–T6</span></div><div><p>20–30 h</p><div class="bar"><i style="left:20%;width:10%"></i></div></div>
-<div class="lbl"><b>Shared</b><span>integration, sessions, drill, report</span></div><div><p>66–91 h</p><div class="bar"><i class="alt" style="left:66%;width:25%"></i></div></div>
+<div class="lbl"><b>FTG fallback</b><span>F1–F2</span></div><div><p>20–30 h</p><div class="bar"><i style="left:20%;width:10%"></i></div></div>
+<div class="lbl"><b>Shared</b><span>integration, sessions, slides, drill, report</span></div><div><p>66–91 h</p><div class="bar"><i class="alt" style="left:66%;width:25%"></i></div></div>
 </div>
-<p style="font-size:14px;color:var(--mute)">Scale 0–100 h; each bar spans the estimate's range.</p>
+<p style="font-size:14px;color:var(--mute)">Scale 0–100 h; each bar spans the estimate's range. FTG counts the fallback itself (10–15 h) and my half of adapting the HW4 nodes to the real car (10–15 h).</p>
 <div class="tw"><table class="stack">
-<thead><tr><th>Week</th><th>Tasks</th><th>You deliver</th></tr></thead>
+<thead><tr><th>Week</th><th>Tasks</th><th>I deliver</th></tr></thead>
 <tbody>
-<tr><td>W1 · 14–20 Dec</td><td>T1, E1, first T2, start A1; pure pursuit session on the car with recordings</td><td>car measurements to Riyaz, recordings to Shan</td></tr>
-<tr><td>W2–3 · holidays</td><td>A1, A2, first pure pursuit tuning run</td><td>M2: autotuned pure pursuit beats the hand-tuned one</td></tr>
-<tr><td>W4–5 · 4–17 Jan</td><td>A3, A4, MPC tuning, E2, E5, full T2, T3, T4, T6</td><td>M3 evidence</td></tr>
-<tr><td>W6–7 · 18–31 Jan</td><td>A5, E3, E4, E6, T5; track sessions</td><td>session reports, 10-lap consistency report for M4</td></tr>
-<tr><td>W8 · 1–7 Feb</td><td>A7, A8, drill, report</td><td>the autotuner study</td></tr>
-<tr><td>W9 · 8–12 Feb</td><td>buffer, day-before routine, evaluation</td><td></td></tr>
+<tr><td>W1 · 14–20 Dec<br><span style="font-weight:400;color:var(--mute)">car on Friday only</span></td><td>T1, E1, first T2, start A1. Friday: car check, measurements and a slow pure pursuit session with recordings</td><td>M1: the car drives and its sensors work; measurements to Riyaz, recordings to Shan</td></tr>
+<tr><td>W2–3 · holidays</td><td>A1, A2, A3, A4, F1, start E2</td><td>the autotuner tunes pure pursuit end to end; FTG works on real scans</td></tr>
+<tr><td>W4 · 4–10 Jan</td><td>A6 on pure pursuit; midterm slides on the autotuner and the car checks</td><td>M2, midterm on Mon 11 Jan: autotuned against hand-tuned pure pursuit</td></tr>
+<tr><td>W5–6 · 11–24 Jan</td><td>A6 on the MPC weights, F2, full T2, T3, T4, T6, E2, E5</td><td>M3 evidence: head-to-head runs, failure-injection test</td></tr>
+<tr><td>W7–8 · 25 Jan–7 Feb</td><td>A5, E3, E4, E6, T5; track sessions</td><td>session reports, 10-lap consistency report for M4 (7 Feb)</td></tr>
+<tr><td>W9 · 8–14 Feb</td><td>A7, A8, drill, report; code freeze</td><td>the autotuner study</td></tr>
+<tr><td>W10 · 15–19 Feb</td><td>buffer, day-before routine</td><td>the final demo, Fri 19 Feb</td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -62,13 +64,13 @@
 <thead><tr><th>Task</th><th>When</th><th class="num">Hours</th><th>What and done when</th><th>Status</th></tr></thead>
 <tbody>
 <tr><td>A1 · One trial without you</td><td>W1–W3</td><td class="num">16–22</td><td>Start the sim without RViz, set parameters, reset via <code>/initialpose</code>, drive N laps, read lap times and the d trace. End a trial early on a crash, |d| past the track edges, no progress in s, or a timeout. <b>Done when</b> one command runs a 3-lap trial and prints lap times, max |d| and the crash flag.</td><td><span class="chip done">skeleton in sim</span></td></tr>
-<tr><td>A2 · Optimiser core</td><td>W2–W3</td><td class="num">10–14</td><td>Optuna with one YAML per controller (node, names, ranges, types). J = mean lap time + λ·spread + w·max|d|; a crash scores T_max + P·(1 − progress). Trials in SQLite so a run can resume; start from the hand-tuned values (<code>enqueue_trial</code>); re-run the best five over 10 laps. <b>Done when</b> an unattended run on pure pursuit writes a YAML block for the controller and beats the hand-tuned values in the sim (M2, 3 Jan).</td><td><span class="chip todo">not started</span></td></tr>
-<tr><td>A3 · Sim behaves like the car</td><td>W4</td><td class="num">6–8</td><td>A relay between the controller and <code>/drive</code> adds the measured delay, the 2.5 m/s² speed ramp and the 3.2 rad/s steering rate. Randomise position, yaw and speed noise and the delay per trial.</td><td><span class="chip todo">not started</span></td></tr>
-<tr><td>A4 · Racelines with real braking</td><td>W4</td><td class="num">3–5</td><td>Replace the 12 m/s² in <code>ggv.csv</code> with the measured braking and regenerate the avz2 raceline. Don't add or rename planner parameters: the planner GUI crashes.</td><td><span class="chip todo">not started</span></td></tr>
-<tr><td>A5 · Parallel sims</td><td>W6</td><td class="num">4–6</td><td>3–4 sims at once, each on its own <code>ROS_DOMAIN_ID</code>, one Optuna study. Never domains 5 or 6: those are Vettel and Rosberg.</td><td><span class="chip todo">not started</span></td></tr>
-<tr><td>A6 · Tuning runs</td><td>W3–W5</td><td class="num">8–10</td><td>Pure pursuit; MPC weights and speed scale (Riyaz exposes the weights as live parameters); optionally FTG with Shan; tune on one map, test on another.</td><td><span class="chip todo">not started</span></td></tr>
-<tr><td>A7 · Day-before pipeline</td><td>W8</td><td class="num">4–5</td><td>One documented chain: new map → raceline → overnight tuning → YAML in the morning, each step timed during the drill.</td><td><span class="chip todo">not started</span></td></tr>
-<tr><td>A8 · Study figures</td><td>W8</td><td class="num">4–5</td><td>Convergence plot, parameter importance, hand-tuned against autotuned for pure pursuit and the MPC. This is the Track B deliverable.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>A2 · Optimiser core</td><td>W2–W3</td><td class="num">10–14</td><td>Optuna with one YAML per controller (node, names, ranges, types). J = mean lap time + λ·spread + w·max|d|; a crash scores T_max + P·(1 − progress). Trials in SQLite so a run can resume; start from the hand-tuned values (<code>enqueue_trial</code>); re-run the best five over 10 laps. <b>Done when</b> an unattended run on pure pursuit writes a YAML block for the controller and beats the hand-tuned values in the sim, shown at the midterm on 11 Jan (M2).</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>A3 · Sim behaves like the car</td><td>W2–W3</td><td class="num">6–8</td><td>A relay between the controller and <code>/drive</code> adds the measured delay, the 2.5 m/s² speed ramp and the 3.2 rad/s steering rate. Randomise position, yaw and speed noise and the delay per trial (used from W5 on the MPC).</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>A4 · Racelines with real braking</td><td>W2–W3</td><td class="num">3–5</td><td>Replace the 12 m/s² in <code>ggv.csv</code> with the braking measured on Friday and regenerate the avz2 raceline. Don't add or rename planner parameters: the planner GUI crashes.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>A5 · Parallel sims</td><td>W7</td><td class="num">4–6</td><td>3–4 sims at once, each on its own <code>ROS_DOMAIN_ID</code>, one Optuna study. Never domains 5 or 6: those are Vettel and Rosberg.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>A6 · Tuning runs</td><td>W3–W6</td><td class="num">8–10</td><td>Pure pursuit for the midterm; then the MPC weights and speed scale (Riyaz exposes the weights as live parameters) with noise and latency randomised; FTG too, to show the tuner is controller-agnostic; tune on one map, test on another.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>A7 · Day-before pipeline</td><td>W9</td><td class="num">4–5</td><td>One documented chain: new map → raceline → overnight tuning → YAML in the morning, each step timed during the drill.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>A8 · Study figures</td><td>W9</td><td class="num">4–5</td><td>Convergence plot, parameter importance, hand-tuned against autotuned for pure pursuit and the MPC. This is the Track B deliverable.</td><td><span class="chip todo">not started</span></td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -79,12 +81,12 @@
 <div class="tw"><table class="stack">
 <thead><tr><th>Task</th><th>When</th><th class="num">Hours</th><th>What and done when</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>E1 · Standard recording</td><td>W1</td><td class="num">2–3</td><td>One script that always records the same topics: <code>/scan</code>, <code>/car_state/*</code>, <code>/drive</code>, <code>/local_waypoints</code>, <code>/state</code>, <code>/controller/cmd</code>, obstacles, the avoidance waypoints, the MPC debug topic, <code>/odom</code>, the IMU, <code>/tf</code> and motion capture.</td><td><span class="chip todo">not started</span></td></tr>
-<tr><td>E2 · Lap metrics</td><td>W4</td><td class="num">6–9</td><td>Per lap: lap time, mean and max |d|, speed error, steering smoothness; over 10 laps: lap-time spread; an XY plot coloured by speed. Skip <code>vesc_msgs</code> topics, which rosbags can't decode.</td><td><span class="chip todo">not started</span></td></tr>
-<tr><td>E3 · Controller health</td><td>W6</td><td class="num">3–4</td><td>Solve-time histogram, missed deadlines and fallback events from Riyaz's debug topic.</td><td><span class="chip todo">not started</span></td></tr>
-<tr><td>E4 · Tracker against ground truth</td><td>W6–W7</td><td class="num">5–7</td><td>Against the opponent's true pose in the sim and motion capture on the car (its stamps are about 18001 s off: use the bag receive time). RMSE in s, d and speed, prediction error at 0.5 s and 1 s, ID switches. Shan uses these in the tracking report.</td><td><span class="chip todo">not started</span></td></tr>
-<tr><td>E5 · Head-to-head runner</td><td>W5</td><td class="num">3–5</td><td>Reuses A1 to run N scripted races: contacts, minimum gap, overtakes. <b>Done when</b> it shows M3: 10 laps against a slower opponent and two boxes, no contact in 5 runs.</td><td><span class="chip todo">not started</span></td></tr>
-<tr><td>E6 · Session report</td><td>W7</td><td class="num">1–2</td><td>One command turns a track session into a short report from E2–E4.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>E1 · Standard recording</td><td>W1</td><td class="num">2–3</td><td>One script that always records the same topics: <code>/scan</code>, <code>/car_state/*</code>, <code>/drive</code>, <code>/local_waypoints</code>, <code>/state</code>, <code>/controller/cmd</code>, obstacles, the avoidance waypoints, the MPC debug topic, the debug markers, <code>/odom</code>, the IMU, <code>/tf</code> and motion capture. Ready for the Friday session.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>E2 · Lap metrics</td><td>W3–W6</td><td class="num">6–9</td><td>Per lap: lap time, mean and max |d|, speed error, steering smoothness; over 10 laps: lap-time spread; an XY plot coloured by speed. Skip <code>vesc_msgs</code> topics, which rosbags can't decode.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>E3 · Controller health</td><td>W7</td><td class="num">3–4</td><td>Solve-time histogram, missed deadlines and fallback events from Riyaz's debug topic.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>E4 · Tracker against ground truth</td><td>W7–W8</td><td class="num">5–7</td><td>Against the opponent's true pose in the sim and motion capture on the car (its stamps are about 18001 s off: use the bag receive time). RMSE in s, d and speed, prediction error at 0.5 s and 1 s, ID switches. Shan uses these in the tracking report.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>E5 · Head-to-head runner</td><td>W6</td><td class="num">3–5</td><td>Reuses A1 to run N scripted races: contacts, minimum gap, overtakes. <b>Done when</b> it shows M3 by 24 Jan: 10 laps against a slower opponent and two boxes, no contact in 5 runs.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>E6 · Session report</td><td>W8</td><td class="num">1–2</td><td>One command turns a track session into a short report from E2–E4.</td><td><span class="chip todo">not started</span></td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -95,20 +97,33 @@
 <div class="tw"><table class="stack">
 <thead><tr><th>Task</th><th>When</th><th class="num">Hours</th><th>What and done when</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>T1 · Measure the car</td><td>W1</td><td class="num">4–6</td><td>Wheelbase; maximum steering from a slow full-lock circle (δ = atan(L / R)); steering offset; actuation delay from a step command; braking deceleration. Numbers to Riyaz; A3 and A4 use them too.</td><td><span class="chip done">tool sim-tested</span> <span class="chip car">car next</span></td></tr>
+<tr><td>T1 · Measure the car</td><td>W1, Fri</td><td class="num">4–6</td><td>Wheelbase; maximum steering from a slow full-lock circle (δ = atan(L / R)); steering offset; actuation delay from a step command; braking deceleration. Numbers to Riyaz; A3 and A4 use them too.</td><td><span class="chip done">tool sim-tested</span> <span class="chip car">car next</span></td></tr>
 <tr><td>T2 · One launch file</td><td>W1, full W5</td><td class="num">5–7</td><td>Starts the stack and every team node; arguments for map, raceline, sim and speed scale; separate parameter files for sim and car. Remote launch only covers base, behavior and state estimation, so launch on the car after <code>lab ssh</code>.</td><td><span class="chip done">first version</span></td></tr>
 <tr><td>T3 · Speed ladder and checklist</td><td>W5</td><td class="num">2–3</td><td>One command sets the speed scale: 50 %, then +10 % steps. A pre-run checklist: battery, deadman, localization on the map, raceline loaded, <code>/scan</code> at 40 Hz, recording on, track clear.</td><td><span class="chip todo">checklist drafted</span></td></tr>
-<tr><td>T4 · Deploy script</td><td>W4</td><td class="num">2–3</td><td>Syncs the team packages to the car and builds them in its container.</td><td><span class="chip todo">build step only</span></td></tr>
-<tr><td>T5 · Health monitor</td><td>W6–W7</td><td class="num">4–6</td><td>Watches topic rates, MPC solve time and localization jumps, shows them in the RViz overlay, asks for a stop or the fallback when something critical drops out.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>T4 · Deploy script</td><td>W5</td><td class="num">2–3</td><td>Syncs the team packages to the car and builds them in its container.</td><td><span class="chip todo">build step only</span></td></tr>
+<tr><td>T5 · Health monitor</td><td>W7–W8</td><td class="num">4–6</td><td>Watches topic rates, MPC solve time and localization jumps, shows them in the RViz overlay, asks for a stop or the fallback when something critical drops out.</td><td><span class="chip todo">not started</span></td></tr>
 <tr><td>T6 · Sim test scenarios</td><td>W5</td><td class="num">3–5</td><td>Map copies with boxes drawn in; the opponent placed via <code>/goal_pose</code> (its default spawn is inside a wall); opponent speed through <code>controller_opp.yaml</code>.</td><td><span class="chip todo">not started</span></td></tr>
 </tbody></table></div>
-<p class="note"><b>Week 1 so far:</b> T1's tool, T2's first version and A1's skeleton exist and run in the sim, plus the pure pursuit baseline. What's left this week is the car itself: teleop, the measurements, a slow pure pursuit session, and E1's recording script. Details on the <a href="week1.html">Week 1 page</a>.</p>
+</div>
+</section>
+
+<section class="band" id="f">
+<div class="wrap">
+<h2>F · FTG fallback, 20–30 h</h2>
+<p class="intro">Follow-the-Gap from HW4 drives on <code>/scan</code> alone, so it still works when the MPC, the planner or localization fails. It sits in the controller master's fallback slot.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Task</th><th>When</th><th class="num">Hours</th><th>What and done when</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>F1 · FTG on the real LiDAR</td><td>W2–W3</td><td class="num">10–15</td><td>My half of adapting the HW4 nodes to the real car. Re-tune FTG on the Friday rosbags: mask the beams that hit the car's own body, adjust the gap threshold and safety bubble to the real noise and reflections, cap the speed at 4 m/s. Shan does the same for perception and the tracker. <b>Done when</b> FTG drives clean laps in the sim and its gaps look right on the replayed real scans.</td><td><span class="chip todo">not started</span></td></tr>
+<tr><td>F2 · Hand-over and failure tests</td><td>W5–W6</td><td class="num">10–15</td><td>FTG in the fallback slot; it takes over on the tick after the MPC calls <code>self.deactivate()</code>. Speed cap, no reversing at speed. Failure injection: stop the MPC mid-lap, force a solver timeout, send NaN. <b>Done when</b> every injected failure hands over within one tick and the car keeps driving, in the sim and on the car at low speed.</td><td><span class="chip todo">not started</span></td></tr>
+</tbody></table></div>
+<p class="note"><b>Week 1 so far:</b> T1's tool, T2's first version and A1's skeleton exist and run in the sim, plus the pure pursuit used to check the stack. What's left this week is the car itself on Friday 18 Dec: teleop, the measurements, a slow pure pursuit session, and E1's recording script before it. Details on the <a href="week1.html">Week 1 page</a>.</p>
 </div>
 </section>
 </main>
 
 <footer class="band"><div class="wrap">
-<p>LamaRRacing · Uni Bonn Racing Lab, winter term 2026/27. Hours are planning estimates, about ±20 %. Status as of 16 Dec 2026.</p>
+<p>LamaRRacing · Uni Bonn Racing Lab, winter term 2026/27. Tasks follow the plan updated on 15 Dec 2026. Hours are planning estimates, about ±20 %. Status as of 16 Dec 2026.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>

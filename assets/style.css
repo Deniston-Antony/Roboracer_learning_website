@@ -108,7 +108,7 @@ ol.steps>li h3{margin-top:4px}
 @media(max-width:600px){.bars{grid-template-columns:minmax(0,1fr);gap:4px}.bars .lbl{margin-top:10px}}
 
 /* timeline grid */
-.gantt{display:grid;grid-template-columns:8.5em repeat(9,minmax(70px,1fr));gap:6px 4px;min-width:860px;margin-top:14px}
+.gantt{display:grid;grid-template-columns:8.5em repeat(10,minmax(66px,1fr));gap:6px 4px;min-width:920px;margin-top:14px}
 .gantt .wk{font-size:13px;color:var(--mute);line-height:1.3;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .gantt .wk b{display:block;color:var(--ink);font-size:14px}
 .gantt .wk.now b{color:var(--acct)}

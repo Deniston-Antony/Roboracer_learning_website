@@ -19,8 +19,8 @@ Without a server, `xdg-open index.html` (Linux) or `open index.html` (macOS) als
 | Page | Content |
 |---|---|
 | `index.html` | overview: the pipeline, who builds what, timeline, status |
-| `plan.html` | the 14 Dec plan review: fixes, brief check, hours, pros and cons |
-| `tasks.html` | Deniston's tasks: autotuner, evaluation tools, real-car tooling |
+| `plan.html` | the plan (updated 15 Dec): fixes, brief check, week by week to the 19 Feb demo, hours, pros and cons |
+| `tasks.html` | Deniston's tasks: autotuner, evaluation tools, real-car tooling, FTG fallback |
 | `week1.html` | the `real_car` package: how each tool works, with sim videos and charts |
 | `run.html` | step-by-step run guide, checklist, troubleshooting |
 
