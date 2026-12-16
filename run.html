@@ -118,19 +118,6 @@ ros2 param set /pure_pursuit v_max 1.5             # pane 2: live changes, one s
 </div>
 </section>
 
-<section class="band alt">
-<div class="wrap">
-<h2>Rebuild this site's videos and charts</h2>
-<p class="intro">Everything on the Week 1 page comes from simulator recordings. To redo them after a change (one phase only: add <code>tuning</code>, <code>laps</code> or <code>sweep</code>):</p>
-<pre><code>docker exec larace_lab mkdir -p /tmp/rc_site
-docker cp website/tools/. larace_lab:/tmp/rc_site/tools        # the /. copies the contents, also over an older copy
-docker exec larace_lab bash /tmp/rc_site/tools/record_sim.sh   # about 8 minutes, domain 77
-docker cp larace_lab:/tmp/rc_site/out/. website/data/raw/
-rm website/data/raw/sim_*.log website/data/raw/measure_*.log   # these logs hold home-folder paths
-/usr/bin/python3 website/tools/make_media.py                   # charts data, 3 videos, 1 image</code></pre>
-<p><code>make_media.py</code> needs numpy, matplotlib and OpenCV with its FFmpeg backend, which writes the H.264 videos. The system Python has them; a project venv without OpenCV does not.</p>
-</div>
-</section>
 </main>
 
 <footer class="band"><div class="wrap">

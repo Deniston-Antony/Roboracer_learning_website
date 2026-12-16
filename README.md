@@ -1,7 +1,20 @@
 # LamaRRacing project site
 
-Static website for the LamaRRacing Roboracer (F1TENTH) final project, Uni Bonn Racing Lab, winter term 2026/27.
-Plain HTML, CSS and JavaScript: no build step and no external scripts, so it works on GitHub Pages, GitLab Pages or straight from disk.
+Local website for the LamaRRacing Roboracer (F1TENTH) final project, Uni Bonn Racing Lab, winter term 2026/27.
+Plain HTML, CSS and JavaScript: no build step and no external scripts. Online it loads two Google fonts
+(Inter, Space Grotesk); offline it uses the system font and everything else works the same.
+
+## Run it
+
+```bash
+cd Roboracer_learning_website
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000 in a browser; stop the server with Ctrl-C.
+Without a server, `xdg-open index.html` (Linux) or `open index.html` (macOS) also works.
+
+## Pages
 
 | Page | Content |
 |---|---|
@@ -13,25 +26,6 @@ Plain HTML, CSS and JavaScript: no build step and no external scripts, so it wor
 
 Light and dark theme: the button in the top bar, otherwise the system setting.
 
-## Where the numbers come from
-
-All videos, charts and the steering sweep come from simulator runs on the avz2 map (16 Dec 2026):
-
-- `tools/record_sim.sh` runs inside the lab's `larace_lab` container on a private ROS_DOMAIN_ID (77) and records
-  8 autotuner trials, two pure pursuit runs and a steering sweep into CSV files (`data/raw/`).
-- `tools/make_media.py` turns them into `data/site-data.js` (chart data), `media/*.mp4` and `media/steering_sweep.png`.
-  It needs numpy, matplotlib and OpenCV with its FFmpeg backend (the system `python3-opencv` works;
-  a project venv without OpenCV does not).
-
-```bash
-docker exec larace_lab mkdir -p /tmp/rc_site
-docker cp tools/. larace_lab:/tmp/rc_site/tools                # the /. copies the contents, also over an older copy
-docker exec larace_lab bash /tmp/rc_site/tools/record_sim.sh   # tuning, laps, sweep: about 8 minutes
-# one phase only: ... record_sim.sh tuning | laps | sweep     other folder: OUT=/tmp/rc_site/out2 ...
-docker cp larace_lab:/tmp/rc_site/out/. data/raw/
-rm data/raw/sim_*.log data/raw/measure_*.log                   # these logs hold home-folder paths
-/usr/bin/python3 tools/make_media.py /path/to/racinglab_ws26_msd
-```
-
-A reset is a `/initialpose` message. `make_media.py` splits the runs at the message or at the
-position jump it causes, whichever it sees, so a message the recorder missed does not shift a run.
+The videos (`media/`) and chart data (`data/site-data.js`) come from simulator runs on the avz2 map on 16 Dec 2026.
+The scripts that recorded and rendered them are in commit `0929e86`
+(`git checkout 0929e86 -- tools data/raw` brings them back).
